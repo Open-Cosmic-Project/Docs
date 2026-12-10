@@ -1,14 +1,7 @@
-# CosmicOS — Especificación de diseño v0.3.0
+# CosmicOS — Especificación de diseño v0.3.1
 
-HEAD
-> **Estado:** borrador de trabajo ·
-**Fecha:** 7 de noviembre de 2026 ·
-**Autor:** Ange^_^
-> **Nombre:** CosmicOS, nombre definitivo. (El autor conoce la coincidencia parcial con COSMIC, el entorno de escritorio de System76, y lo mantiene).
-
-> **Estado:** borrador de trabajo · **Fecha:** 9 de noviembre de 2026 · **Autor:** Ange^_^
+> **Estado:** borrador de trabajo · **Fecha:** 9 de diciembre de 2026 · **Autor:** Ange^_^
 > **Nombre:** CosmicOS, nombre definitivo. El autor conoce la coincidencia parcial con COSMIC, el entorno de escritorio de System76, y lo mantiene.
- c7a6327 (.)
 
 ## Cómo leer este documento
 
@@ -17,7 +10,7 @@ Cada decisión lleva una etiqueta de estado:
 | Etiqueta | Significado |
 |---|---|
 | **[Acordado]** | Decisión tomada por el autor del proyecto (incluye las recomendaciones técnicas que el autor aceptó el 18 y el 20 de octubre de 2026) |
-| **[Propuesto]** | Sugerencia técnica nueva, pendiente de que el autor la confirme. Ahora mismo no hay ninguna (el autor aceptó todas el 21 de octubre de 2026); el estado se conserva para futuras sugerencias |
+| **[Propuesto]** | Sugerencia técnica nueva, pendiente de que el autor la confirme. Ahora mismo no hay ninguna (el autor aceptó todas el 21 de octubre y, de nuevo, el 9 de diciembre de 2026); el estado se conserva para futuras sugerencias |
 | **[Aplazado]** | Decisión de no decidir todavía, con la condición que la reactiva (dinero, hardware, código). Sigue viva en la tabla 14.1 |
 | **[Abierto]** | Decisión pendiente. El detalle de cada una vive en el registro de la sección 14 (tabla 14.1); en el texto solo queda un puntero con su identificador `D-nn` |
 
@@ -38,7 +31,7 @@ CosmicOS es un sistema operativo móvil nativo, pensado como alternativa a Andro
 
 **Público inicial:** desarrolladores y entusiastas de Linux. **Público general:** cuando el sistema sea estable.
 
-**Arquitecturas** **[Propuesto]**: el kernel admite ARM64 y RISC-V (3), pero el objetivo de teléfono a corto plazo es ARM64. RISC-V queda para placas, tabletas y escritorio hasta que exista un teléfono con GPU y módem soportados upstream (13).
+**Arquitecturas** **[Acordado]**: el kernel admite ARM64 y RISC-V (3), pero el objetivo de teléfono a corto plazo es ARM64. RISC-V queda para placas, tabletas y escritorio hasta que exista un teléfono con GPU y módem soportados upstream (13).
 
 **Referencias:** OpenHarmony/HarmonyOS (arquitectura y kernel), Android ([GKI](#g-gki), [SELinux](#g-selinux), [sandbox](#g-sandbox) por UID), Flathub y F-Droid (modelo de repositorio), OpenBSD `pledge`/`unveil` (mínimo privilegio).
 
@@ -46,16 +39,16 @@ CosmicOS es un sistema operativo móvil nativo, pensado como alternativa a Andro
 
 Para que quien se sume sepa qué falta, esta lista dice qué no está diseñado en detalle. Se actualiza en cada versión.
 
-- **[Propuesto]** **Diseño visual:** de CreationDE y PhanteonWM (gestos concretos, animaciones, iconos, tipografía y temas).
-- **[Propuesto]** **La tienda de apps:** su interfaz, el descubrimiento de apps y las páginas de cada app.
-- **[Propuesto]** **El asistente de primer arranque**, incluida la pantalla para restaurar una copia (5.3).
-- **[Propuesto]** **Las apps esenciales:** solo hay una lista (teléfono, mensajes, cámara, galería, mensajería, archivos, ajustes y navegador), sin diseño.
-- **[Propuesto]** **Llamadas de emergencia:** no están diseñadas. Son un requisito regulatorio básico de un teléfono (en Colombia, la línea 123) y dependen del módem y del operador (11.3).
-- **[Propuesto]** **Conectividad:** eSIM, varias SIM, compartir internet (*tethering*) y VPN no están diseñados; el cortafuegos solo está esbozado en 10.9.
-- **[Propuesto]** **APIs concretas:** la API del SDK, la lista de permisos del broker y el protocolo del gateway push más allá de Web Push.
-- **[Propuesto]** **Seguridad concreta:** la política SELinux real y el formato exacto del bundle OTA.
-- **[Propuesto]** **Hardware y formatos:** sensores, cámara más allá del posprocesado, NFC, gestión térmica y de carga, pantallas plegables y tabletas. El contrato de interfaz con los demonios de hardware solo está esbozado en 16.6.
-- **[Propuesto]** **Funciones de uso diario:** widgets, modo «no molestar», impresión y la interfaz del gestor de archivos.
+- **[Acordado]** **Diseño visual:** de CreationDE y PhanteonWM (gestos concretos, animaciones, iconos, tipografía y temas).
+- **[Acordado]** **La tienda de apps:** su interfaz, el descubrimiento de apps y las páginas de cada app.
+- **[Acordado]** **El asistente de primer arranque**, incluida la pantalla para restaurar una copia (5.3).
+- **[Acordado]** **Las apps esenciales:** solo hay una lista (teléfono, mensajes, cámara, galería, mensajería, archivos, ajustes y navegador), sin diseño.
+- **[Acordado]** **Llamadas de emergencia:** no están diseñadas. Son un requisito regulatorio básico de un teléfono (en Colombia, la línea 123) y dependen del módem y del operador (11.3).
+- **[Acordado]** **Conectividad:** eSIM, varias SIM, compartir internet (*tethering*) y VPN no están diseñados; el cortafuegos solo está esbozado en 10.9.
+- **[Acordado]** **APIs concretas:** la API del SDK, la lista de permisos del broker y el protocolo del gateway push más allá de Web Push.
+- **[Acordado]** **Seguridad concreta:** la política SELinux real y el formato exacto del bundle OTA.
+- **[Acordado]** **Hardware y formatos:** sensores, cámara más allá del posprocesado, NFC, gestión térmica y de carga, pantallas plegables y tabletas. El contrato de interfaz con los demonios de hardware solo está esbozado en 16.6.
+- **[Acordado]** **Funciones de uso diario:** widgets, modo «no molestar», impresión y la interfaz del gestor de archivos.
 
 ## 2. Principios de diseño
 
@@ -67,7 +60,7 @@ Para que quien se sume sepa qué falta, esta lista dice qué no está diseñado 
 6. **Abierto y auditable:** manifiestos, repositorio y revisiones públicas.
 7. **Autoalojable:** ningún servicio central obligatorio.
 8. **El dispositivo es del usuario:** solo se soportan dispositivos cuyo bootloader se pueda desbloquear y volver a bloquear con una clave del usuario (ver 11.4).
-9. **Reutilizar antes de escribir** **[Propuesto]:** cada componente propio tiene que justificar por qué no sirve uno existente. El proyecto debe poder mantenerse durante años con un equipo pequeño; el agotamiento del equipo es el riesgo más probable, y mejor calidad que Android no exige que todo sea escrito desde cero (propuesta surgida en la comunidad, 6 de noviembre de 2026).
+9. **Reutilizar antes de escribir** **[Acordado]:** cada componente propio tiene que justificar por qué no sirve uno existente. El proyecto debe poder mantenerse durante años con un equipo pequeño; el agotamiento del equipo es el riesgo más probable, y mejor calidad que Android no exige que todo sea escrito desde cero (propuesta surgida en la comunidad, 6 de noviembre de 2026).
 
 ---
 
@@ -78,9 +71,9 @@ Para que quien se sume sepa qué falta, esta lista dice qué no está diseñado 
 | **[Acordado]** | Kernel Linux **modificado (fork)** con soporte únicamente para ARM64 y RISC-V: `arch/` purgado, conservando `arm64`, `riscv`, `arch/Kconfig` y `arch/.gitignore`. Los parámetros de arranque van fijos en la compilación (decisión del autor, 6 de noviembre de 2026). |
 | **[Acordado]** | **El kernel vive dentro del repositorio `Kernel`** de la organización, en `linux/`, junto a `configs/`, `scripts/` y un archivo `UPSTREAM` que anota el origen: Linux 6.18.60 (serie `linux-6.18.y`, LTS), commit `f45ed76d6791cf72ff1265ee93511175bbbc2f18`. Es un único repositorio y una única rama (`eventhorizon`); el manifiesto lo baja con `clone-depth="1"` (8.5). Sustituye a la propuesta de un repositorio `Linux` aparte (decisión del autor, 9 de noviembre de 2026). La purga la hace `kernel/scripts/purge-arch.sh`, creado y probado: con él, el árbol compila para arm64 hasta `Image.gz` (7 de noviembre de 2026). |
 | **[Acordado]** | La purga no se limita a `arch/`: también se eliminó `fs/hostfs` (solo sirve a UML, que se fue con `arch/um`) y se ajustaron a mano las referencias en `fs/Makefile`, `drivers/ras/Kconfig` y `crypto/Kconfig`. En total, unos 14 000 archivos borrados y tres editados (9 de noviembre de 2026). |
-| **[Propuesto]** | **Poder verificar que el fork es upstream más la purga y nada más.** El repositorio guarda el árbol purgado en un único commit (se perdió la separación en commits «upstream», «purga de `arch/`», «hostfs» y «Kconfig/Makefile»; conviene conservar aparte el historial previo). La comprobación es aplicar `purge-arch.sh` sobre el árbol del tag indicado en `UPSTREAM` y comparar con `linux/`. **Pendiente:** que el script cubra también `fs/hostfs` y las tres ediciones, que hoy son manuales. Cada actualización de versión repite el proceso. |
+| **[Acordado]** | **Poder verificar que el fork es upstream más la purga y nada más.** El repositorio guarda el árbol purgado en un único commit (se perdió la separación en commits «upstream», «purga de `arch/`», «hostfs» y «Kconfig/Makefile»; conviene conservar aparte el historial previo). La comprobación es aplicar `purge-arch.sh` sobre el árbol del tag indicado en `UPSTREAM` y comparar con `linux/`. **Pendiente:** que el script cubra también `fs/hostfs` y las tres ediciones, que hoy son manuales. Cada actualización de versión repite el proceso. |
 | **[Acordado]** | **Licencia doble del repositorio `Kernel`:** GPL-2.0 para el kernel (`linux/`, con su `COPYING`) y GPL-3.0 para los scripts, las configuraciones y el resto (11.6). |
-| **[Propuesto]** | **Poda de drivers solo por Kconfig:** no se borran carpetas de `drivers/` (están entrelazados y es lo que más cambia upstream: cada actualización daría conflictos). Se parte de una configuración mínima, se guarda con `make savedefconfig`, se mide el TCB real con los objetos `.o` compilados y en cada versión se revisa `olddefconfig` y `listnewconfig`. Solo se podrían borrar carpetas hoja sin dependientes, con un script reproducible y CI en arm64 y riscv64. |
+| **[Acordado]** | **Poda de drivers solo por Kconfig:** no se borran carpetas de `drivers/` (están entrelazados y es lo que más cambia upstream: cada actualización daría conflictos). Se parte de una configuración mínima, se guarda con `make savedefconfig`, se mide el TCB real con los objetos `.o` compilados y en cada versión se revisa `olddefconfig` y `listnewconfig`. Solo se podrían borrar carpetas hoja sin dependientes, con un script reproducible y CI en arm64 y riscv64. |
 | **[Abierto]** | [D-43](#d-43): dónde viven los parámetros fijos, si hay variante libre en los canales de pruebas y qué compilador se usa (GCC o LLVM). |
 | **[Acordado]** | Kernel **[híbrido](#g-hibrido)** en el sentido propio de CosmicOS: Linux monolítico con SELinux integrado en el binario y con algunos drivers **básicos y no críticos delegados al espacio de usuario**. Ver la nota sobre el término más abajo. |
 | **[Acordado]** | Tras el arranque, todos los procesos **divergen del proceso raíz ([`kernel.root`](#g-kernel-root))**: cada uno nace en su propio sandbox y/o dominio SELinux. Si un proceso falla o es atacado, el sistema no cae y el proceso se reinicia dentro de su sandbox o se aísla temporalmente. Definición completa en 3.1. |
@@ -102,6 +95,8 @@ Para que quien se sume sepa qué falta, esta lista dice qué no está diseñado 
 - **Sobre el término «híbrido».** En la literatura de sistemas operativos (NT, XNU) un núcleo híbrido tiene parte de sus servicios fuera del espacio del kernel. Un Linux monolítico con procesos bien aislados no encaja del todo; el autor mantiene el término porque algunos drivers básicos y no críticos irán a espacio de usuario. Hasta que existan, la descripción exacta es «Linux monolítico con aislamiento fuerte de procesos». Candidatos razonables a salir del kernel: dispositivos USB sencillos (libusb), I2C/SPI (`i2c-dev`, `spidev`), entrada virtual (`uinput`) y sensores simples. Coste: latencia y un demonio por driver; con DMA hace falta además IOMMU/VFIO.
 - Purgar `arch/` no acelera la compilación (Kconfig solo construye la arquitectura elegida) ni cambia el binario: su razón es tener menos código que mantener y auditar. Ya está hecho (3, tabla), con dos cuidados aprendidos al compilar: el script debe tratar los residuos de la purga (por ejemplo, `scripts/checksyscalls.sh` busca la tabla de llamadas de x86 y avisa de que falta) y la configuración se calcula con las mismas variables (`ARCH`, `CROSS_COMPILE`) que la compilación; si no, el compilador detecta símbolos nuevos a mitad del proceso y los resuelve con valores por defecto sin que nadie los elija.
 - **Límite asumido:** un bug de driver dentro del kernel no se contiene con namespaces, porque todos comparten el espacio de direcciones del kernel. Esa clase de fallos se mitiga con hardening y Rust, no con contenedores. Reiniciar componentes del kernel requeriría un microkernel o drivers en espacio de usuario (coste de rendimiento).
+- **Configuración de los kernels de desarrollo (2 y 9 de diciembre de 2026).** Se añadieron `AUDIT`, `MD`, `MEMCG` y `CGROUP_PIDS` a los `defconfig` de arm64 y riscv64 para que sobrevivan SELinux y dm-verity; el kernel arranca en QEMU con lockdown, Landlock y SELinux inicializados. El fragmento propio de QEMU vive en `device/qemu-phone-arm64/kernel.config` (repositorio `Device`) y suma `NETDEVICES`, `VIRTIO_NET`, `IP_PNP`, `IP_PNP_DHCP`, `RTC_CLASS`, `RTC_HCTOSYS`, `RTC_DRV_PL031` y `RTC_DRV_EFI`.
+- **Reloj en QEMU.** El firmware EDK2 se queda con el RTC PL031 y lo marca `status = "disabled"` en el árbol de dispositivos, así que Linux no registra `rtc0` por ahí. La hora se lee por EFI (`RTC_DRV_EFI`, que usa `GetTime` de los servicios de tiempo de ejecución), y `RTC_HCTOSYS` la copia al reloj del sistema al arrancar. En un teléfono real la hora saldrá del RTC del SoC y, más adelante, de NTP o de la red móvil (ver 11.4 y D-35).
 
 ### 3.1 `kernel.root`
 
@@ -223,6 +218,12 @@ Para que quien se sume sepa qué falta, esta lista dice qué no está diseñado 
   - **ISO híbrida** solo como instalador para escritorio y placas (fase Atomic Linux), no como formato del sistema.
   - **Una única herramienta de flasheo** (nombre provisional `cosmic-flash`) que oculta las particiones al usuario.
 
+**Imagen de desarrollo en QEMU (estado del 9 de diciembre de 2026)**
+
+- **[Acordado]** La imagen se arma en tres etapas de `package_image.sh`: (1) initrd base con `cinitd`, `csh`, utilidades GNU y los demonios de arranque; (2) imagen de interfaz (`system-ui.img`) con `sps`, `sps-engine`, `sudo` y el resto; (3) UKI firmable más imagen de disco GPT (ESP + sistema, unos 101 MB).
+- **[Acordado]** La **línea de comandos real del kernel** se compone en la etapa 3 (`console=tty0 console=ttyAMA0 root=/dev/ram0 rw … init=/usr/bin/cinitd product=… channel=… ip=dhcp`). El `etc/cmdline.txt` del rootfs no es lo que lee el kernel: no sirve para configurar nada. En el canal `eventhorizon` se deja `loglevel=7`; en los demás, `quiet splash`.
+- **[Acordado]** QEMU: `-machine virt,acpi=off` (para que el firmware entregue árbol de dispositivos, 30 de noviembre de 2026), `-cpu cortex-a72`, firmware EDK2, disco `virtio` con la imagen, red `virtio-net-pci` con `-netdev user` (la invitada obtiene `10.0.2.15` por DHCP y llega a la mirror de la red local).
+
 ### 5.3 Instantáneas previas a actualizar y copias de seguridad
 
 Una copia en la misma memoria flash del teléfono ayuda a volver atrás, pero no es una copia de seguridad: si el dispositivo se pierde, se roba o falla la flash, se pierde todo junto. Por eso son dos cosas distintas.
@@ -262,14 +263,15 @@ Es la primera impresión del sistema y, además, una pieza de seguridad: es dond
 - **[Acordado]** **Mientras está perdido:** el cifrado en reposo (fscrypt), el arranque verificado y el bloqueo de pantalla protegen los datos.
 - **[Acordado]** **Localizar, bloquear o borrar a distancia**: opcional, autoalojado y desactivado por defecto, con una orden firmada por el usuario que llega por el gateway push (10.2). Solo funciona si el dispositivo tiene red. ([D-03](#d-03), 22 de octubre de 2026)
 
+
 ### 5.6 Instalación y primer arranque
 
 - **[Acordado]** **Opción A para el primer dispositivo** ([D-44](#d-44), 7 de noviembre de 2026): flasheo **por partición desde el PC**, guiado, y un **asistente de primer uso** en el teléfono. La «imagen única» es un **bundle**: un solo archivo con las imágenes por partición y un plan de flasheo (qué va en qué partición y en qué orden), que ejecutan `cosmic-flash` y `cosmic-fastboot` (11.12).
 - **[Acordado]** El mismo origen produce además una **imagen de disco GPT completa** para QEMU y UEFI genérico (RISC-V y portátiles), donde se controla la tabla de particiones (5.2).
 - **[Acordado]** Las opciones B (imagen única en una partición de paso con un instalador en el teléfono, `cosmic-install` más interfaz) y C (instalador arrancado desde la RAM con `fastboot boot`, con el sistema llegando por USB o red) quedan para cuando haya muchos dispositivos distintos o imágenes UEFI.
-- **[Propuesto]** En teléfonos, hasta donde sé, el reparticionado se limita al área de datos (y `super` en los que la tienen); las particiones que el bootloader conoce no se mueven. Un instalador en el teléfono no puede bloquear el bootloader: el bloqueo con la clave de CosmicOS se hace con `cosmic-fastboot --oem-lock` desde el PC (11.12) o lo resuelve U-Boot.
-- **[Propuesto]** `cosmic-fastboot` debe soportar imágenes dispersas (*sparse*) y trocear según `max-download-size`, para enviar particiones grandes.
-- **[Propuesto]** Si se llegara a B o C: instalación repetible y escrita primero en la otra ranura (A/B), imagen de paso conservada hasta comprobar que el sistema nuevo arranca, verificación de firma antes de escribir nada, y un núcleo sin interfaz (`cosmic-install`) con la interfaz encima, para probarlo en QEMU y CI. La interfaz sería una aplicación de Qt sobre `eglfs` o `linuxfb`, sin compositor.
+- **[Acordado]** En teléfonos, hasta donde sé, el reparticionado se limita al área de datos (y `super` en los que la tienen); las particiones que el bootloader conoce no se mueven. Un instalador en el teléfono no puede bloquear el bootloader: el bloqueo con la clave de CosmicOS se hace con `cosmic-fastboot --oem-lock` desde el PC (11.12) o lo resuelve U-Boot.
+- **[Acordado]** `cosmic-fastboot` debe soportar imágenes dispersas (*sparse*) y trocear según `max-download-size`, para enviar particiones grandes.
+- **[Acordado]** Si se llegara a B o C: instalación repetible y escrita primero en la otra ranura (A/B), imagen de paso conservada hasta comprobar que el sistema nuevo arranca, verificación de firma antes de escribir nada, y un núcleo sin interfaz (`cosmic-install`) con la interfaz encima, para probarlo en QEMU y CI. La interfaz sería una aplicación de Qt sobre `eglfs` o `linuxfb`, sin compositor.
 
 **Asistente de primer uso**
 
@@ -278,7 +280,7 @@ Es la primera impresión del sistema y, además, una pieza de seguridad: es dond
 - **[Acordado]** `temp-usr` no tiene contraseña ni shell ni inicio de sesión (tampoco por `cad`, terminal o serial) y tiene su propio dominio SELinux. Es un usuario de servicio del asistente, no una cuenta normal.
 - **[Acordado]** **Un solo uso:** el asistente solo corre si no existe ningún usuario y, al terminar, queda desactivado de forma permanente; para volver a verlo hace falta un restablecimiento de fábrica.
 - **[Acordado]** Si se interrumpe (por ejemplo, se apaga), al volver a arrancar no hay usuario y empieza de nuevo, sin dejar datos a medias.
-- **[Propuesto]** El home definitivo nace cifrado: al elegir la contraseña, el asistente crea el directorio del usuario con **fscrypt** y una clave derivada de su credencial (12.1).
+- **[Acordado]** El home definitivo nace cifrado: al elegir la contraseña, el asistente crea el directorio del usuario con **fscrypt** y una clave derivada de su credencial (12.1).
 
 ---
 
@@ -291,6 +293,8 @@ Es la primera impresión del sistema y, además, una pieza de seguridad: es dond
 - **[Acordado]** Un `.sps` contiene el **binario nativo** de la app y un `Manifest.json`.
 - **[Acordado]** Lenguajes: Rust preferido; C y C++ aceptados por comodidad de los desarrolladores.
 - **[Acordado]** Comando de creación: `sps --create-package <nombre-del-paquete> <directorio-del-paquete>`.
+- **[Acordado]** **Formato implementado (v1):** un `.sps` es un archivo `tar` comprimido con `zstd` cuyo primer elemento es `.SPS/manifest.json`; la firma del desarrollador es un archivo aparte, `<paquete>.sps.sig` (OpenPGP, firma desasociada). El manifiesto mínimo de la v1 lleva `format`, `id`, `version`, `arch`, `meta` y la lista de archivos con ruta, tipo, modo, tamaño y SHA-256. Es un subconjunto del manifiesto completo de 6.3, que llegará por etapas.
+- **[Acordado]** Reglas de instalación del motor: el `.sps` no puede contener archivos `setuid` ni **enlaces simbólicos**; las rutas son relativas, normalizadas y sin `..`; el tamaño total descomprimido tiene tope (4 GiB) y el manifiesto también (8 MiB). Todo lo que viene de un paquete se trata como no confiable.
 
 ### 6.2 Generación del manifiesto
 
@@ -325,6 +329,16 @@ Es la primera impresión del sistema y, además, una pieza de seguridad: es dond
   - Un bot de revisión que resalte en cada PR los cambios de permisos.
   - Claves del JSON en inglés, ASCII y `snake_case`, para estabilidad de las herramientas.
 
+### 6.4 Arquitectura de SPS: CLI y motor
+
+- **[Acordado]** SPS son **dos componentes que viajan siempre juntos**: `sps` (la CLI, en Go, solo biblioteca estándar) y `sps-engine` (el motor, en Rust). La CLI no hace criptografía: llama al motor como subproceso con `--json` y pinta sus eventos (`step`, `section`, `info`, `warn`, `pkg`, `error`). Go queda fuera del TCB (D-04) y todo lo que verifica firmas, hashes o rutas vive en Rust.
+- **[Acordado]** Subcomandos del motor: `build`, `sign`, `install`, `remove`, `query`, `keygen`, `sync` y `verify-repo`. La CLI busca el motor en `$SPS_ENGINE`, junto a su propio ejecutable y en `/usr/libexec/sps/sps-engine`; **nunca** en `PATH`. La opción `--now` del motor existe solo para pruebas y la CLI nunca la pasa.
+- **[Acordado]** **En la imagen de CosmicOS, `sps` y `sps-engine` van en la imagen base y se actualizan con el sistema**, igual que las utilidades base, `base-linux` y `linux-utils` (8 de diciembre de 2026). Así la CLI y el motor no pueden quedar en versiones distintas ni dejar al sistema sin gestor de paquetes tras una actualización.
+- **[Acordado]** **`sps.sps`** (CLI y motor en un único paquete, misma versión) es para equipos de desarrollo y testers (Atomic Linux, Arch) y es el **primer paquete real** del repositorio. Propuesta del autor.
+- **[Acordado]** **Principio de privilegios:** `sudo` solo da luz verde a `sps`; la lógica de verificación de permisos no va dentro de `sps`, para reducir su superficie de ataque (10.13).
+- **[Acordado]** Configuración en `/etc/sps.d/`: `sps.conf` (estilo pacman: `Channel =`, `Arch =`, `Repos =`), `mirrorlist` (`Server = http://host:puerto`, solo la URL base), `keys/` (claves públicas de desarrolladores) y `repo-keys/` (claves públicas del repositorio, en un llavero aparte para que una clave de desarrollador nunca pueda firmar un índice). Estado local en `/var/lib/sps/` (`local.json`, provisional, y `sync/<repo>/index.json` con su firma).
+- **[Acordado]** Se mantiene la CLI estilo pacman (`-S`, `-Sy`, `-R`, `-Q`) con color y una TUI en Go más adelante. Hoy funcionan `-Sy` (sincroniza y verifica el índice), `-Q` y la gestión local de paquetes; `-S <paquete>` desde el repositorio y `-Syu` llegan en la etapa siguiente.
+
 ---
 
 ## 7. Arquitectura de software del sistema
@@ -349,7 +363,7 @@ Es la primera impresión del sistema y, además, una pieza de seguridad: es dond
 ### 7.1 libc y ABI
 
 - **[Acordado]** libc: **[glibc](#g-glibc)**.
-- **[Propuesto]** Excepción para el arranque: `cinit-early` y CinitD se enlazan **estáticamente con musl**, para ser binarios autónomos que sobreviven a un cambio de las librerías del sistema base. No es urgente: se puede empezar con glibc y cambiar después, porque es un binario separado y no mezcla ABI con el resto.
+- **[Acordado]** Excepción para el arranque: `cinit-early` y CinitD se enlazan **estáticamente con musl**, para ser binarios autónomos que sobreviven a un cambio de las librerías del sistema base. No es urgente: se puede empezar con glibc y cambiar después, porque es un binario separado y no mezcla ABI con el resto.
 - **[Acordado]** La ABI se versiona como la documentación: `X.Y.Z`, con dígitos de 0 a 9 y acarreo (`0.0.9` → `0.1.0`). Es un número **independiente** de la versión del sistema (20.2).
 - **[Acordado]** Qué cubre: el nivel base de símbolos de glibc, las versiones de Qt y de las librerías centrales, los protocolos de Wayland y la interfaz con SPS y los portales.
 - **[Acordado]** Como el acarreo es mecánico, el número no dice por sí solo si algo se rompió (`0.0.9` → `0.1.0` puede no romper nada y `0.0.4` → `0.0.5` sí). Por eso cada versión de ABI publica `compatible_since`: la ABI más antigua cuyas apps siguen funcionando. Una app funciona si `compatible_since ≤ ABI de la app ≤ ABI del sistema`, y su manifiesto declara la ABI contra la que se compiló.
@@ -385,11 +399,11 @@ El documento no decía cómo se comunican los procesos ([IPC](#g-ipc)). Hoy ya h
 
 - **[Acordado]** systemd queda descartado. CosmicOS lleva un init propio, ligero y escrito en Rust, llamado **CinitD** (*Cosmic Init Driver*, binario `cinitd`), decisión del autor del 22 de octubre de 2026.
 - **[Acordado]** Su alcance es el ya acordado en 3.1: ser el PID 1, lanzar `kernel.root`, recoger procesos huérfanos, vigilar a `kernel.root` con heartbeat y alimentar el watchdog de hardware. Cerrar la puerta de los módulos tras el arranque (3) también es suyo. Servicios, reinicios y aislamiento son de `kernel.root` y del launcher, no de CinitD.
-- **[Propuesto]** Como el kernel entra en pánico si el PID 1 muere, CinitD debe ser lo más pequeño posible: enlazado estáticamente, sin dependencias dinámicas, sin runtime asíncrono, con el mínimo de código `unsafe` y probado en QEMU en cada cambio (7.3).
-- **[Propuesto]** Antes de montar el sistema raíz, el initrd de la UKI (5.2) necesita su propio arranque mínimo: o el mismo binario en una fase temprana, o un `cinit-early` aparte. Lo defino al diseñar el arranque.
+- **[Acordado]** Como el kernel entra en pánico si el PID 1 muere, CinitD debe ser lo más pequeño posible: enlazado estáticamente, sin dependencias dinámicas, sin runtime asíncrono, con el mínimo de código `unsafe` y probado en QEMU en cada cambio (7.3).
+- **[Acordado]** Antes de montar el sistema raíz, el initrd de la UKI (5.2) necesita su propio arranque mínimo: o el mismo binario en una fase temprana, o un `cinit-early` aparte. Lo defino al diseñar el arranque.
 - **[Acordado]** **Sistema final:** el init del sistema final es CinitD, escrito desde cero en Rust. Lo único que falta decidir es la **estrategia de prototipado**, no la arquitectura.
-- **[Abierto]** [D-25](#d-25): Estrategia de prototipado de CinitD: ¿escribirlo desde el primer prototipo, o usar temporalmente un init mínimo existente mientras se desarrollan `kernel.root` y el launcher? Conviene además buscar colisiones de nombre con proyectos que ya se llamen `cinit`.
-- **[Propuesto]** **Reparto de tareas del PID 1** ([D-39](#d-39), refinado tras una revisión externa del 25 de octubre de 2026):
+- **[Acordado]** [D-25](#d-25) **cerrado (9 de diciembre de 2026):** se escribió CinitD desde el primer prototipo (opción A). Hoy es el PID 1 en QEMU: lanza `kernel.root` y `csh` en tty5. El autor lo considera ligero, pero todavía ni rápido ni modular, y quiere las dos cosas: el siguiente paso es un supervisor con **unidades TOML** en `/etc/cinit.d` (ya existen `cauthd.toml` y `cprivd.toml` en el initrd), con lo que `cauthd` y `cprivd` dejarán de arrancarse a mano. `kernel.root` es por ahora un esqueleto. Pendiente: repetir a fondo la búsqueda de colisiones de nombre con proyectos llamados `cinit` antes de publicar el nombre (la de octubre fue corta).
+- **[Acordado]** **Reparto de tareas del PID 1** ([D-39](#d-39), refinado tras una revisión externa del 25 de octubre de 2026):
 
 | Tarea | Dueño | Límite |
 |---|---|---|
@@ -403,9 +417,9 @@ El documento no decía cómo se comunican los procesos ([IPC](#g-ipc)). Hoy ya h
 | `sync`, desmontaje final y `reboot`/`poweroff` | CinitD | Mecanismo; solo tras la orden de `kernel.root` |
 | Alimentar el watchdog de hardware | CinitD | Ya acordado en 3.1 |
 
-- **[Propuesto]** **`cdevd` es un udev reducido:** gestiona `/dev` (nodos, permisos y enlaces), aplica reglas declarativas, etiqueta con SELinux y reacciona a eventos de dispositivos cuyo driver ya se cargó en el arranque. **No carga módulos:** lo impide `kernel.modules_disabled` (3) y lo repite la política SELinux de su dominio (`cdev_t`).
-- **[Propuesto]** **El apagado tiene dos mitades.** La política es de `kernel.root`; el mecanismo final (`sync`, desmontar o remontar en solo lectura, `reboot`) es de CinitD, solo tras la orden de `kernel.root` por un socket verificado con `SO_PEERSEC`. Si `kernel.root` muere durante el apagado, CinitD **fuerza el reinicio** pasado un tiempo máximo: mejor un reinicio forzado que un bloqueo con el watchdog desatendido.
-- **[Propuesto]** **Señales:** CinitD solo trata `SIGCHLD` y la orden interna de apagado. Hasta donde sé, el kernel puede mandar al PID 1 una señal al pulsar Ctrl+Alt+Supr; CinitD la desactiva con `reboot(2)`.
+- **[Acordado]** **`cdevd` es un udev reducido:** gestiona `/dev` (nodos, permisos y enlaces), aplica reglas declarativas, etiqueta con SELinux y reacciona a eventos de dispositivos cuyo driver ya se cargó en el arranque. **No carga módulos:** lo impide `kernel.modules_disabled` (3) y lo repite la política SELinux de su dominio (`cdev_t`).
+- **[Acordado]** **El apagado tiene dos mitades.** La política es de `kernel.root`; el mecanismo final (`sync`, desmontar o remontar en solo lectura, `reboot`) es de CinitD, solo tras la orden de `kernel.root` por un socket verificado con `SO_PEERSEC`. Si `kernel.root` muere durante el apagado, CinitD **fuerza el reinicio** pasado un tiempo máximo: mejor un reinicio forzado que un bloqueo con el watchdog desatendido.
+- **[Acordado]** **Señales:** CinitD solo trata `SIGCHLD` y la orden interna de apagado. Hasta donde sé, el kernel puede mandar al PID 1 una señal al pulsar Ctrl+Alt+Supr; CinitD la desactiva con `reboot(2)`.
 
 ### 7.5 Nombres de los componentes
 
@@ -423,23 +437,28 @@ El documento no decía cómo se comunican los procesos ([IPC](#g-ipc)). Hoy ya h
 | Demonio de logging | `clogd` | **[Acordado]** |
 | Cliente de push | `cpushd` | **[Acordado]** |
 | Teclado en pantalla | `cboard` | **[Acordado]** |
-| Broker de permisos | `cbrokerd` | **[Acordado]** |
+| Brokers de permisos | uno por función (audio y video, autenticación…); `cbrokerd` fue solo un bosquejo | **[Acordado]** (3 de diciembre de 2026); los nombres, por definir |
 | Demonio de energía | `cpowerd` | **[Acordado]** |
-| Gestor de dispositivos | `cdevd` | **[Propuesto]** |
+| Gestor de dispositivos | `cdevd` | **[Acordado]** |
 | Servicio de actualizaciones | `cupdated` | **[Acordado]** |
 | Pantalla de arranque | `cosmic-splash` | **[Acordado]** |
-| Cortafuegos | Frontera FireWall (`cfronterad`) | **[Acordado]** el nombre; el binario, **[Propuesto]** |
+| Cortafuegos | Frontera FireWall (`cfronterad`) | **[Acordado]** |
 | Gestor de paquetes | `sps` | **[Acordado]** |
+| Motor de SPS | `sps-engine` (`/usr/libexec/sps/sps-engine`) | **[Acordado]** |
+| Autenticación | `cauthd` (demonio), `cauth-pin` (entrada del PIN) y la biblioteca `cosmic-authtoken` | **[Acordado]** |
+| Privilegios | `cprivd` (demonio) y `sudo` (cliente) | **[Acordado]** |
+| Shell | `csh` (fork de Zsh; sus mensajes dicen `csh:`) | **[Acordado]** |
+| Utilidades base | coreutils de GNU en modo *single-binary* (`gcu-fc`, unos 102 enlaces) y siete utilidades GNU más | **[Acordado]** |
 
 - **[Acordado]** Convención y nombres confirmados por el autor ([D-27](#d-27), 22 de octubre de 2026).
 
 ### 7.6 Auditoría de código y pruebas ofensivas
 
-- **[Propuesto]** **Revisión por pares:** todo cambio se revisa; lo privilegiado (launcher, `kernel.root`, CinitD, `cdevd`, SPS, OTA) exige dos revisores, como ya ocurre con los permisos de los manifiestos (8.1).
-- **[Propuesto]** **Herramientas automáticas** en cada PR, además de las de 7.3: analizadores estáticos de seguridad para C y Go (por ejemplo, clang-tidy y gosec), y Miri para las zonas con `unsafe` en Rust.
-- **[Propuesto]** **Auditoría externa independiente** de lo privilegiado antes de la v1.0 y en cada versión mayor, con el informe publicado.
-- **[Propuesto]** **Pentesting (equipo rojo)** antes de la v1.0, con alcance en el sandbox, la cadena de actualización, el repositorio y la infraestructura de claves.
-- **[Propuesto]** **Recompensas por vulnerabilidades:** con la política de divulgación coordinada ya acordada en 11.6 (`SECURITY.md`, 90 días). Hasta que haya financiación, el pago es el reconocimiento público.
+- **[Acordado]** **Revisión por pares:** todo cambio se revisa; lo privilegiado (launcher, `kernel.root`, CinitD, `cdevd`, SPS, OTA) exige dos revisores, como ya ocurre con los permisos de los manifiestos (8.1).
+- **[Acordado]** **Herramientas automáticas** en cada PR, además de las de 7.3: analizadores estáticos de seguridad para C y Go (por ejemplo, clang-tidy y gosec), y Miri para las zonas con `unsafe` en Rust.
+- **[Acordado]** **Auditoría externa independiente** de lo privilegiado antes de la v1.0 y en cada versión mayor, con el informe publicado.
+- **[Acordado]** **Pentesting (equipo rojo)** antes de la v1.0, con alcance en el sandbox, la cadena de actualización, el repositorio y la infraestructura de claves.
+- **[Acordado]** **Recompensas por vulnerabilidades:** con la política de divulgación coordinada ya acordada en 11.6 (`SECURITY.md`, 90 días). Hasta que haya financiación, el pago es el reconocimiento público.
 - **[Abierto]** [D-29](#d-29): Pentesting externo y bug bounty (presupuesto y modelo).
 
 ### 7.7 Presupuesto de componentes propios
@@ -453,7 +472,7 @@ Los componentes de este documento ya pasan de veinte. Esta tabla separa lo que s
 | **Aplazados** | `cfronterad` (tras su primer hito, 10.9), `cpushd`, `cpowerd`, `clogd` (hasta que el broker lo exija), CreationDE, el lector de pantalla propio, el almacén de secretos propio, y `cosmic-fastboot`, `cad` y `cosmic-usb` (11.12: hasta tener un teléfono físico) | Entran cuando el primer hito funciona |
 
 - **[Acordado]** En el espacio de trabajo de Cargo, `default-members` solo lista el grupo del primer hito: `core/cinitd`, `core/kernel.root`, `core/clauncher`, `pkg/sps`, `libs/cosmic-core` y `tools/cosmic-repo` (ya configurado por el autor, 6 de noviembre de 2026). `corchd` está en Go y se compila aparte. Lo demás existe como andamiaje, pero no se compila por defecto ni exige mantenimiento hasta que le toque.
-- **[Propuesto]** Cambiar un componente de grupo se anota en este documento con la razón.
+- **[Acordado]** Cambiar un componente de grupo se anota en este documento con la razón.
 - **[Abierto]** `cosmic-verifier` (C++20, dentro de `cosmic-build`) cuenta como componente propio. Si solo comprueba hashes y tamaños, `sha256sum` y `stat` lo sustituyen; si hace algo que ninguna otra pieza hace, debe documentarse qué (principio 9).
 
 ---
@@ -469,6 +488,7 @@ Los componentes de este documento ya pasan de veinte. Esta tabla separa lo que s
 - **[Acordado]** Main y Space recompilan desde fuente en su infraestructura, en sandbox, ejecuta el análisis y firma; el dispositivo solo descarga, verifica firma y hash, e instala.
 - **[Acordado]** Main y Space compilan siempre (modelo Flathub); los binarios de desarrolladores con verificación reproducible quedan para más adelante.
 - **[Acordado]** Versión temporal sin infraestructura propia: repo en GitHub por app, GitHub Actions para compilar en sandbox, firma con [cosign](#g-cosign), provenance [SLSA](#g-slsa) e índice estático firmado con [TUF](#g-tuf) servido desde hosting estático.
+- **[Acordado]** **Primera implementación (8 de diciembre de 2026):** en vez de GitHub Actions, cosign y TUF, el repositorio arranca con un **catálogo PostgreSQL privado** en la mirror, un **índice firmado** con la clave del repositorio y un `.sps` firmado por su desarrollador. Es un esquema propio (8.10) que cubre la frescura, la revocación y el anti-rollback; el umbral de firmantes, la rotación de la raíz y el registro de transparencia siguen pendientes. El autor prefiere TOML o YAML para el índice y acepta JSON por ahora.
 
 ### 8.2 Identidad y firmas
 
@@ -478,6 +498,8 @@ Los componentes de este documento ya pasan de veinte. Esta tabla separa lo que s
 - **[Acordado]** Dos claves: la del desarrollador (autoría) y la del repositorio (firma del binario que llega al dispositivo).
 - **[Acordado]** Reputación asociada a la clave (antigüedad, historial de PRs aceptados); las claves nuevas no publican apps con permisos sensibles sin revisión humana.
 - **[Acordado]** Expiración corta de claves con rotación periódica; metadatos con TUF; registro de transparencia estilo Sigstore.
+- **[Acordado]** **Dos firmas independientes (8 de diciembre de 2026):** el **índice** lo firma la clave del repositorio (integridad y frescura) y **cada `.sps`** lo firma la clave de su desarrollador con una firma desasociada; el `Manifest.json` interno lleva el SHA-256 de cada archivo. Las claves privadas nunca están en la mirror ni en git: la del repositorio vive en el equipo de confianza del autor (YubiKey a futuro) y las públicas viajan en `/etc/sps.d/`.
+- **[Abierto]** [D-50](#d-50): criptografía poscuántica para `Manifest.json`, paquetes y bundles OTA. El autor quiere empezar a pensarlo; la idea de partida es una segunda firma ML-DSA junto a la de OpenPGP (`index.json.mldsa.sig`) sin tocar el formato actual.
 
 ### 8.3 Revocación y cuarentena ("criogenia")
 
@@ -503,6 +525,8 @@ Los componentes de este documento ya pasan de veinte. Esta tabla separa lo que s
 - **[Acordado]** Si dos compilaciones no coinciden, el paquete no se publica; o se marca «no reproducible», con menos confianza y revisión humana reforzada.
 - **[Acordado]** Proyectos enormes como Chromium no son fáciles de reproducir bit a bit: se aceptan marcados «no reproducible» mientras no se logre.
 - **[Acordado]** Las apps de repositorios de terceros y de MTL se muestran como **«sin verificar»**: no pasan por la compilación reproducible ni por la revisión por PR de Main y Space, y la interfaz lo dice. ([D-06](#d-06), 22 de octubre de 2026)
+- **[Acordado]** **Versiones fijas (5 de diciembre de 2026):** al autor no le gustan las versiones fijas escritas a mano («le quitan la gracia» a un sistema de vanguardia). Por eso `toolchain/sysroot.sh --update-sysroot` resuelve la última etiqueta de cada dependencia y reescribe `toolchain/sysroot.lock`: el archivo de bloqueo lo regenera un comando, no una persona.
+- **[Abierto]** [D-52](#d-52): cómo se concilia eso con el punto 2 del proceso anterior (dependencias congeladas) y con la reproducibilidad: propuesta de partida, regenerar los bloqueos en `eventhorizon` y congelarlos al promover a un canal más estable.
 
 ### 8.5 Obtención del código fuente (`repo` y manifiesto XML)
 
@@ -525,13 +549,14 @@ Los componentes de este documento ya pasan de veinte. Esta tabla separa lo que s
 
 Procedimiento operativo para cuando algo de lo descrito en 8.2 y 8.3 falla. Cubre cuatro casos: clave de un desarrollador, clave del repositorio (los roles de TUF), clave raíz o de las OTA, y servidor de compilación.
 
-- **[Propuesto]** 1. **Detectar y declarar:** quien lo detecta avisa a los mantenedores con clave y se abre un incidente en un canal privado.
-- **[Propuesto]** 2. **Contener:** se congelan las publicaciones de lo afectado (dejar de firmar el índice, o detener las compilaciones si el servidor es sospechoso).
-- **[Propuesto]** 3. **Revocar:** clave de desarrollador, criogenia de sus apps (8.3); claves del repositorio o de las OTA, rotación con el umbral de 8.2. Hasta donde sé, TUF contempla la rotación de claves y de la raíz; los dispositivos deben poder aceptar una raíz nueva sin reinstalar.
-- **[Propuesto]** 4. **Avisar:** un aviso firmado dentro del índice (visible en Configuración), el boletín de seguridad (17.6) y un comunicado público. Los dispositivos sin conexión lo ven en su próxima consulta; no se usa un push dirigido, porque no hay identificadores (19).
-- **[Propuesto]** 5. **Recuperar:** reconstruir lo afectado desde fuente limpia (las compilaciones reproducibles de 8.4 permiten comprobarlo) y volver a publicar con claves nuevas.
-- **[Propuesto]** 6. **Aprender:** informe posterior público en un plazo razonable (propongo 14 días) y un **simulacro anual** de rotación de claves.
+- **[Acordado]** 1. **Detectar y declarar:** quien lo detecta avisa a los mantenedores con clave y se abre un incidente en un canal privado.
+- **[Acordado]** 2. **Contener:** se congelan las publicaciones de lo afectado (dejar de firmar el índice, o detener las compilaciones si el servidor es sospechoso).
+- **[Acordado]** 3. **Revocar:** clave de desarrollador, criogenia de sus apps (8.3); claves del repositorio o de las OTA, rotación con el umbral de 8.2. Hasta donde sé, TUF contempla la rotación de claves y de la raíz; los dispositivos deben poder aceptar una raíz nueva sin reinstalar.
+- **[Acordado]** 4. **Avisar:** un aviso firmado dentro del índice (visible en Configuración), el boletín de seguridad (17.6) y un comunicado público. Los dispositivos sin conexión lo ven en su próxima consulta; no se usa un push dirigido, porque no hay identificadores (19).
+- **[Acordado]** 5. **Recuperar:** reconstruir lo afectado desde fuente limpia (las compilaciones reproducibles de 8.4 permiten comprobarlo) y volver a publicar con claves nuevas.
+- **[Acordado]** 6. **Aprender:** informe posterior público en un plazo razonable (propongo 14 días) y un **simulacro anual** de rotación de claves.
 - **[Abierto]** [D-30](#d-30): Canal de contacto y página de estado para incidentes.
+
 
 ### 8.7 Estructura del repositorio de código
 
@@ -557,13 +582,13 @@ Procedimiento operativo para cuando algo de lo descrito en 8.2 y 8.3 falla. Cubr
 | `.github` | — | perfil de la organización, plantillas, `SECURITY.md`, `CONTRIBUTING.md` (8.9) | — |
 
 - **[Acordado]** **No se versionan** `target/` (salida de Cargo) ni `out/`. **`kernel/linux/` sí se versiona:** el kernel está dentro del repositorio `Kernel` (3), y su `.gitignore` ya no lo excluye (9 de noviembre de 2026).
-- **[Propuesto]** Añadir al `.gitignore` `out/`, `.ninja_log` y, si son salida de compilación, `tools/bin/`.
+- **[Acordado]** Añadir al `.gitignore` `out/`, `.ninja_log` y, si son salida de compilación, `tools/bin/`.
 - **[Acordado]** `Docs/` se queda con mayúscula inicial: no forma parte del ecosistema del sistema, es solo la documentación (decisión del autor, 6 de noviembre de 2026). La regla de minúsculas de 5 es para las rutas del sistema.
 - **[Acordado]** **`Docs/` es práctica, la especificación manda.** La especificación es la única fuente de verdad; los documentos de `Docs/` (arquitectura, repositorios, construcción, kernel, SPS) son guías breves que enlazan a la sección correspondiente en lugar de copiarla, para que no se desincronicen. Los enlaces deben ser relativos y apuntar a la versión vigente.
 - **[Acordado]** `Cosmic-Manifest` es un repositorio propio con `default.xml`. Los archivos de la raíz del espacio de trabajo (`Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.cargo/`) viven en `Cosmic-Workspace` (carpeta `workspace/`) y `repo` los coloca con `<linkfile>` (8.5).
 - **[Acordado]** **Nombres de repositorio:** el repositorio se llama como su carpeta, con mayúscula inicial y sin prefijo `cosmic-`, salvo `Cosmic-Manifest` y `Cosmic-Workspace`. El kernel es `Kernel` (no `cosmic-linux`), y hay un único nombre para el gestor de paquetes: `sps` (carpeta `pkg/`, repositorio `Pkg`).
 - **[Acordado]** **Workspace de Cargo:** los miembros se declaran por patrón (`core/[!.]*`, `daemons/[!.]*`, `ui/[!.]*`, `libs/[!.]*`, `pkg/[!.]*`, `sdk/[!.]*`, `tools/[!.]*`). El patrón `[!.]*` y no `*`, porque `*` también encuentra `.git`, que no es un crate. Las carpetas que no son crates de Rust van en `exclude` (`core/corchd`, de Go; `ui/creationde`, de CMake; `tools/bin`; `tools/cosmic-build`). `default-members` es el hito 1 (7.7). Un patrón que no encuentra carpetas falla (8.5).
-- **[Propuesto]** `tools/fastboot` no compila todavía (11.12) y debe ir en `exclude`, como `tools/cad`, hasta que compile: un `cargo check --workspace` que siempre falla no sirve de alarma.
+- **[Acordado]** `tools/fastboot` no compila todavía (11.12) y debe ir en `exclude`, como `tools/cad`, hasta que compile: un `cargo check --workspace` que siempre falla no sirve de alarma.
 - **[Acordado]** Cada repositorio lleva su `README.md` y su `LICENSE` (licencias en 11.6). Los `README` describen su contenido y enlazan a la especificación, que es la fuente de verdad.
 - **[Abierto]** [D-40](#d-40): Documentar lo que ya existe en el árbol (`libs/cosmic-core`, `tools/cosmic-flash`, `tools/cosmic-repo`) y su relación con el resto.
 
@@ -571,20 +596,61 @@ Procedimiento operativo para cuando algo de lo descrito en 8.2 y 8.3 falla. Cubr
 
 - **[Acordado]** No se depende de un único Makefile: hay un sistema de construcción común, al estilo de OpenHarmony (que usa GN y Ninja, con un frontend fino), sin Python en nuestras herramientas ni en la imagen. ([D-41](#d-41), 7 de noviembre de 2026)
 - **[Acordado]** **Frontend y motor.** El frontend de `cosmic-build` (producto, canal, arquitectura, número de trabajos y meta: `milestone1`, `kernel`, `check`, `clean`, `all`) está hoy escrito en **Go** (`cmd/cosmic-build`), con un motor de registro en **C++** (`src/log_engine`) y un lanzador `cosmic-build` en la raíz del árbol; **Ninja** es el motor, con su generador de `build.ninja` en Bash. Sustituye al frontend en Bash que describía la v0.2.9. El autor lo construyó con ayuda de Gemini y verificó los archivos y la compilación. Go queda fuera del TCB (D-04) y el frontend corre en la máquina de desarrollo. Se reutiliza Ninja en lugar de escribir un motor propio (principio 9).
-- **[Propuesto]** **GN** para describir el grafo cuando el proyecto crezca, con plantillas para Cargo, Go, CMake y el kernel. Un motor propio en C++ solo se reconsideraría con razones concretas, como en D-38.
+- **[Acordado]** **GN** para describir el grafo cuando el proyecto crezca, con plantillas para Cargo, Go, CMake y el kernel. Un motor propio en C++ solo se reconsideraría con razones concretas, como en D-38.
 - **[Acordado]** **Python solo dentro del contenedor de construcción**, y solo si lo exigen Chromium o Qt WebEngine; nunca en la imagen del sistema (7).
 - **[Acordado]** Aceleración: `ccache` y `sccache` si están disponibles, `lld` donde el compilador lo permita y un `target/` compartido de Cargo.
 - **[Acordado]** **Comprobado el 7 de noviembre de 2026:** `./cosmic-build all` compila `cinitd`, `corchd` (Go), `kernel.root`, `clauncher`, `sps` y `cosmic-repo` en 16 s; `milestone1` y `check` terminan bien; el kernel arm64 compila hasta `Image.gz` en 14,9 s (incremental) y, al borrar `Image.gz`, la regla de Ninja lo vuelve a compilar.
-- **[Propuesto]** **Por corregir (importante primero):** (1) **compilación cruzada:** hoy `-target arm64` solo afecta al kernel; Cargo y Go compilan para el PC (los binarios salen en `target/release/`). Hay que pasar `--target aarch64-unknown-linux-gnu` (y `riscv64gc-unknown-linux-gnu`; CinitD, si adopta musl, con el target musl), configurar el enlazador cruzado en `.cargo/config.toml` y compilar Go con `GOOS=linux GOARCH=arm64 CGO_ENABLED=0`; (2) la regla del kernel debe pasar `ARCH` y `CROSS_COMPILE` también al paso de configuración y fallar si `make listnewconfig` devuelve algo (3); (3) las reglas de Cargo, Go y `make` se ejecutan siempre, con `restat`, y es la herramienta de cada una la que decide lo incremental; (4) `cargo build --locked` (y `cargo vendor` para compilaciones sin red); (5) una sola invocación de Cargo con varios `-p`, en lugar de una por componente; (6) un paso de instalación que copie los binarios a un directorio de montaje por producto y arquitectura (`out/<arquitectura>-<producto>/`), de donde sale el bundle (5.6); (7) `clean-kernel` aparte de `clean`, y no compilar nunca como root (hay archivos del árbol propiedad de root); (8) un contenedor con versiones de herramientas fijas (8.4); (9) pasar `shellcheck` a los scripts y probar riscv64; (10) el binario `logengine` no sigue la convención de nombres (7.5); (11) para armar la UKI, `ukify` está escrito en Python: usar `objcopy` con el stub de systemd o aceptarlo solo dentro del contenedor; (12) el canal por defecto es `nebula` y debe ser `eventhorizon`, porque es la única rama que existe (20.3); (13) `tools/cosmic-build/workspace-root/Cargo.toml` es una copia del `Cargo.toml` de la raíz y debe desaparecer (la herramienta lee el de la raíz y nunca modifica un `Cargo.toml` versionado); (14) el lanzador de la raíz debe ser un script, y los binarios compilados no se versionan (ya se retiró uno de 2 MB de `Tools`).
+- **[Acordado]** **Por corregir (importante primero):** (1) **compilación cruzada:** hoy `-target arm64` solo afecta al kernel; Cargo y Go compilan para el PC (los binarios salen en `target/release/`). Hay que pasar `--target aarch64-unknown-linux-gnu` (y `riscv64gc-unknown-linux-gnu`; CinitD, si adopta musl, con el target musl), configurar el enlazador cruzado en `.cargo/config.toml` y compilar Go con `GOOS=linux GOARCH=arm64 CGO_ENABLED=0`; (2) la regla del kernel debe pasar `ARCH` y `CROSS_COMPILE` también al paso de configuración y fallar si `make listnewconfig` devuelve algo (3); (3) las reglas de Cargo, Go y `make` se ejecutan siempre, con `restat`, y es la herramienta de cada una la que decide lo incremental; (4) `cargo build --locked` (y `cargo vendor` para compilaciones sin red); (5) una sola invocación de Cargo con varios `-p`, en lugar de una por componente; (6) un paso de instalación que copie los binarios a un directorio de montaje por producto y arquitectura (`out/<arquitectura>-<producto>/`), de donde sale el bundle (5.6); (7) `clean-kernel` aparte de `clean`, y no compilar nunca como root (hay archivos del árbol propiedad de root); (8) un contenedor con versiones de herramientas fijas (8.4); (9) pasar `shellcheck` a los scripts y probar riscv64; (10) el binario `logengine` no sigue la convención de nombres (7.5); (11) para armar la UKI, `ukify` está escrito en Python: usar `objcopy` con el stub de systemd o aceptarlo solo dentro del contenedor; (12) el canal por defecto es `nebula` y debe ser `eventhorizon`, porque es la única rama que existe (20.3); (13) `tools/cosmic-build/workspace-root/Cargo.toml` es una copia del `Cargo.toml` de la raíz y debe desaparecer (la herramienta lee el de la raíz y nunca modifica un `Cargo.toml` versionado); (14) el lanzador de la raíz debe ser un script, y los binarios compilados no se versionan (ya se retiró uno de 2 MB de `Tools`).
+- **[Acordado]** **Estado del 9 de diciembre de 2026:** `./cosmic-build -product phone -target arm64 all` compila toda la base desde un árbol limpio (7 min 40 s en frío; 19 s en incremental) y deja el `.efi` de 39 MB y la imagen GPT de 101 MB. La **compilación cruzada a arm64 está resuelta** (el punto 1 de «Por corregir» ya no aplica a arm64; riscv64 sigue sin probarse): Cargo y Go compilan para el destino, con un sysroot propio en `toolchain/sysroot-arm64` (libudev-zero, libdrm, libevdev, mtdev, libxkbcommon, seatd/libseat y libinput) y `toolchain/base.sh` para las utilidades GNU.
+- **[Acordado]** `sps` (Go) se compila con la regla `go_build` y `sps-engine` (Rust) con la regla `cargo_standalone`, que usa su propio `Cargo.toml` fuera del workspace y un `target/standalone` separado; ambos van en la etapa 2 (`usr/bin/sps` y `usr/libexec/sps/sps-engine`). `needed_libs.sh` también examina `usr/libexec`. `pkg/sps` ya no es miembro del workspace de Cargo.
+- **[Acordado]** `toolchain/prebuilds.sh` (beta) instala las dependencias del host según la distribución (pacman, dnf, apt, xbps) y se prueba en contenedores de podman (Fedora Kinoite, Void, Slackware y NixOS). `repo sync -j$(nproc)` sustituye a hacer `git pull` repositorio por repositorio.
 
 ### 8.9 Perfil de la organización, plantillas y CI
 
 - **[Acordado]** El repositorio `.github` (público) guarda el **README de la organización**, con un banner y dos diagramas en SVG animados alojados en el propio repositorio y secciones desplegables. No usa servicios de terceros (ni insignias de `shields.io` ni generadores externos), coherente con la política de privacidad (19). GitHub no admite JavaScript en un README: lo interactivo se limita a lo desplegable y a los enlaces; una página en GitHub Pages queda como posibilidad.
 - **[Acordado]** Plantillas para toda la organización: formularios de issues (`bug.yml` y `propuesta.yml`, con `config.yml` que desactiva los issues en blanco), `PULL_REQUEST_TEMPLATE.md`, `CONTRIBUTING.md` y `SECURITY.md`.
 - **[Acordado]** Un workflow semanal (`update-profile.yml`) regenera con la API de GitHub la tabla de «Actividad reciente» del perfil (lenguaje principal y último push de cada repositorio). Solo se probó con datos de ejemplo.
-- **[Propuesto]** **CI en `Cosmic-Workspace`** (`.github/workflows/ci.yml`): cada noche y en cada push a `eventhorizon`, baja el árbol con `repo sync -g desktop-dev,-kernel` (sin el kernel, para no descargar 1,6 GB) y ejecuta `cargo check --workspace --locked` y `./cosmic-build milestone1`. No se ha ejecutado aún en un servidor limpio, y fallará mientras `cosmic-fastboot` no compile o `Cargo.lock` no esté al día.
-- **[Propuesto]** Coherencia con 11.6: `CONTRIBUTING.md` y la plantilla de PR deben exigir `Signed-off-by` (DCO); `SECURITY.md` debe fijar la divulgación coordinada de 90 días; y falta el código de conducta.
-- **[Propuesto]** Pendiente en los ajustes de la organización: permiso base «Read», 2FA obligatorio, secret scanning, alertas de Dependabot, informe privado de vulnerabilidades (sin él no funciona `SECURITY.md`) y las etiquetas `fallo` y `propuesta`. Dependabot por YAML queda descartado de momento: cada repositorio contiene solo una parte del workspace de Cargo.
+- **[Acordado]** **CI en `Cosmic-Workspace`** (`.github/workflows/ci.yml`): cada noche y en cada push a `eventhorizon`, baja el árbol con `repo sync -g desktop-dev,-kernel` (sin el kernel, para no descargar 1,6 GB) y ejecuta `cargo check --workspace --locked` y `./cosmic-build milestone1`. No se ha ejecutado aún en un servidor limpio, y fallará mientras `cosmic-fastboot` no compile o `Cargo.lock` no esté al día.
+- **[Acordado]** Coherencia con 11.6: `CONTRIBUTING.md` y la plantilla de PR deben exigir `Signed-off-by` (DCO); `SECURITY.md` debe fijar la divulgación coordinada de 90 días; y falta el código de conducta.
+- **[Acordado]** Pendiente en los ajustes de la organización: permiso base «Read», 2FA obligatorio, secret scanning, alertas de Dependabot, informe privado de vulnerabilidades (sin él no funciona `SECURITY.md`) y las etiquetas `fallo` y `propuesta`. Dependabot por YAML queda descartado de momento: cada repositorio contiene solo una parte del workspace de Cargo.
+
+### 8.10 Catálogo, índice firmado y mirror (SPS, diciembre de 2026)
+
+Esta sección describe lo que **ya existe y se probó** (con claves y bases de datos desechables), no el diseño final de 8.1 a 8.3.
+
+```
+PC del autor ──ssh──▶ catálogo PostgreSQL (mirror, solo socket Unix, usuario spsrepo)
+PC del autor: exporta el índice → firma con la clave del repo → verifica → rsync (usuario spspub)
+mirror (nginx, solo archivos estáticos) ──http──▶ sps -Sy en el teléfono o en QEMU
+```
+
+- **[Acordado]** **PostgreSQL desde el principio** y **privado**: el catálogo maestro se queda en el servidor mirror, protegido por SSH con firma. Nada del catálogo se sirve directamente.
+- **[Acordado]** La mirror **no es de confianza**: solo sirve archivos estáticos; no guarda claves ni lógica. Todo lo que hace falta para confiar viaja firmado.
+- **[Acordado]** El servidor convertirá el catálogo a **SQLite** y esa base derivada es la que recibe el SPS del cliente (teléfono o QEMU); como la firma se hace en el PC del autor, el índice firmado listará el nombre, el tamaño y el SHA-256 de `repo.db`, y el cliente lo verifica antes de abrirlo. **Aún no está implementado**: hoy el cliente consume `index.json` ([D-51](#d-51)).
+
+**Catálogo.** Tablas `developers` (huella OpenPGP y estado `active`, `cryo` o `revoked`), `packages` (nombre, repo `main`, `space` o `mtl`, y etiqueta) y `package_versions` (versión, canal, arquitectura —`arm64`, `riscv64` o `x86_64`—, archivo, tamaño, SHA-256 del `.sps` y del manifiesto, y si está publicada). La función `export_index(canal, repo, arquitectura, horas)` devuelve el JSON que se firma. Las versiones son **inmutables**: no se puede registrar dos veces la misma versión en un canal y una arquitectura.
+
+**Índice** (`index.json`, formato 1): `channel`, `repo`, `arch`, `generated_at`, `expires_at`, `revoked_keys` y, por paquete, `name`, `version`, `file`, `size`, `sha256`, `manifest_sha256`, `tag` y la huella del `developer`. Diseño de la mirror: `<servidor>/pkg/<canal>/<repo>/<arquitectura>/` con `index.json`, `index.json.sig`, los `.sps` y sus `.sps.sig`. La publicación va en dos pasadas (archivos primero, índice al final) para que el índice nunca apunte a algo que no existe.
+
+**Orden de verificación en el motor** (todo debe cumplirse o no se guarda nada y lo anterior queda intacto):
+
+1. La firma del índice es de la clave del repositorio (llavero `repo-keys`).
+2. `format` es 1 y `expires_at` es posterior a la hora actual.
+3. Los nombres de archivo son seguros (sin `..`, solo `.sps`).
+4. Por paquete: tamaño y SHA-256 coinciden; el desarrollador no está en `revoked_keys`; la firma del `.sps` es **exactamente** de la huella que declara el índice, con el llavero de desarrolladores (otro distinto), y ni la clave ni la firma están caducadas o revocadas (clave primaria y subclave de firma).
+5. **Anti-rollback:** se rechaza un índice con `generated_at` anterior al guardado para el mismo canal y arquitectura. Cambiar de canal sí está permitido (17.5).
+
+| Propiedad de TUF (8.1 y 8.2) | Estado en 8.10 |
+|---|---|
+| Frescura (índice con caducidad) | Cubierta: `expires_at`. Falta un archivo de marca de tiempo de vida corta |
+| Revocación y criogenia | Cubierta: `revoked_keys` y estado `cryo` en el catálogo |
+| Anti-rollback | Cubierto por canal y arquitectura (`generated_at`) |
+| Separación de roles de clave | Cubierta: llaveros distintos para repositorio y desarrolladores |
+| Umbral de firmantes y rotación de la raíz | Pendiente |
+| Registro de transparencia | Pendiente |
+| Delegación de objetivos por desarrollador | Parcial: la huella va en el índice |
+
+**Herramientas** (en el repositorio de SPS): `repo-add.sh` registra un `.sps` firmado (calcula tamaño y hashes, rechaza versiones repetidas, a un desarrollador en criogenia y a otro desarrollador sobre un paquete ajeno salvo rotación explícita), `repo-export.sh` exporta el índice y comprueba que la base coincide con los archivos reales, `repo-sign.sh` firma en el PC de confianza, `repo-verify.sh` es el verificador de referencia, `repo-release.sh` encadena los pasos y `mirror-publish.sh` publica con `rsync`. La mirror es un Alpine Linux (nginx sin Docker, usuario `spspub` para publicar y `spsrepo` solo para el catálogo; `repo-server-setup.sh` deja PostgreSQL sin red y con autenticación `peer`).
 
 ---
 
@@ -597,7 +663,9 @@ Procedimiento operativo para cuando algo de lo descrito en 8.2 y 8.3 falla. Cubr
 | **PhanteonWM** | Compositor [Wayland](#g-wayland) (en Wayland, WM y compositor son lo mismo) | **[Acordado]** como nombre y rol |
 | **CreationDE** | Shell: lanzador de apps, barra de estado, pantalla de bloqueo, centro de notificaciones | **[Acordado]** |
 | **[Qt6](#g-qt) (kit completo)** | SDK oficial y toolkit recomendado | **[Acordado]** |
-| **GTK4 + libadwaita** | Toolkit secundario, para aplicaciones básicas | **[Acordado]** |
+| **GPUI** (Rust) | Toolkit de las apps de interfaz propias: binarios estáticos y render con Vulkan. El autor quiere probarlo para CreationDE | **[Abierto]** ([D-49](#d-49)) |
+| **`theme_engine`** | Protocolo y puente de interfaz entre Qt y GPUI (repositorio `UI`, LGPL-2.1-or-later) | **[Acordado]** |
+| **GTK4 + libadwaita** | Retirado del proyecto (26 de noviembre de 2026): ya no es toolkit del sistema | **[Acordado]** |
 | **Wayland** | Protocolo de pantalla | **[Acordado]** |
 | **[Vulkan](#g-vulkan)** | API gráfica principal | **[Acordado]** |
 
@@ -607,13 +675,15 @@ Procedimiento operativo para cuando algo de lo descrito en 8.2 y 8.3 falla. Cubr
 
 - **[Acordado]** Base del compositor: **[Smithay](#g-smithay)** (Rust), por su seguridad y futuro. El proyecto contribuirá a su desarrollo upstream.
 - **[Acordado]** Cada app recibe su **propio socket Wayland** mediante `wp-security-context-v1`; los protocolos privilegiados (captura de pantalla, teclado virtual, overlays) solo están disponibles para componentes del sistema.
-- **[Acordado]** "Podar" GTK, Qt y Wayland por **configuración de compilación** (quitar backends X11, Broadway y plataformas no usadas), no mediante forks: son userspace sin código por arquitectura, y mantener forks implica rebases continuos.
+- **[Acordado]** "Podar" Qt y Wayland por **configuración de compilación** (quitar backends X11 y plataformas no usadas), no mediante forks: son userspace sin código por arquitectura, y mantener forks implica rebases continuos.
 - **[Acordado]** Vulkan como ruta principal del compositor, con fallback a GLES y, como último recurso, renderizado por software (llvmpipe), porque el soporte Vulkan en GPUs móviles es desigual.
-- **[Acordado]** Coherencia visual: libadwaita impone mucho su estilo, así que hace falta una hoja de estilo propia para que las apps GTK y Qt se vean consistentes.
+- **[Acordado]** Coherencia visual: con GTK4 retirado, la coherencia entre las apps Qt y las GPUI la da el `theme_engine` (9.1), que es la fuente de colores, tipografía y formas.
 - **[Acordado]** Navegación por **gestos como modo predeterminado**, manteniendo los botones.
 - **[Acordado]** Los gestos de borde pertenecen al compositor, con prioridad sobre las apps; ofrecer navegación alternativa por accesibilidad.
 - **[Acordado]** Ciclo de vida de apps: congelar apps en segundo plano con el freezer de cgroups para ahorrar batería.
 - **[Acordado]** Rotación, densidad y escalado fraccional desde el diseño.
+- **[Acordado]** **Motor de render de CreationDE (6 y 7 de diciembre de 2026):** el autor evalúa `glass-core` (el núcleo matemático, con física de refracción y soporte de Vulkan; MIT) del proyecto `ziuus/liquid-glass` y descarta su capa de interfaz; el motor de render debe ir **dentro de la UKI**. La decisión final frente a GPUI está en [D-49](#d-49).
+- **[Acordado]** **QML y rutas restringidas (3 de diciembre de 2026):** QML carga archivos por rutas y en CosmicOS las rutas están muy limitadas; por eso el autor considera rehacer CreationDE en GPUI (con `material-expressive-GPUI` y `liquid-glass-engine-GPUI`), con un binario final estático. Hoy CreationDE es un `Hello, World!` en C++ y PhanteonWM ya arranca en QEMU por DRM/KMS (7 de diciembre de 2026).
 
 ### 9.3 GPU
 
@@ -625,6 +695,7 @@ La GPU es alcanzable desde todas las apps (Vulkan y GLES), así que sus drivers 
 - **[Acordado]** Espacio de direcciones propio por contexto de GPU (MMU e IOMMU de la GPU) y firmware de la GPU incluido en la lista de blobs de cada dispositivo (16.4).
 - **[Acordado]** El WebView y los renderizadores pueden funcionar sin GPU (llvmpipe) si se quiere reducir la superficie, a costa de rendimiento.
 - **[Acordado]** GPU al inicio: Adreno (freedreno) y Mali (panfrost y panthor); otras (PowerVR, por ejemplo) cuando tengan drivers abiertos utilizables.
+- **[Acordado]** **Una imagen por dispositivo, con un solo driver de Mesa** (4 de diciembre de 2026), sin detección en tiempo de ejecución. Mesa se habilita en la imagen cuando se decida el SoC del primer dispositivo real.
 
 ### 9.4 Rendimiento: objetivos
 
@@ -660,7 +731,7 @@ La GPU es alcanzable desde todas las apps (Vulkan y GLES), así que sus drivers 
 - **[Acordado]** El gateway habla **[Web Push](#g-webpush)** (RFC 8030/8291/VAPID): da compatibilidad con Matrix y ntfy; `TTL` y `Topic` para la retención y el reemplazo de avisos.
 - **[Acordado]** El servidor de la app siempre envía al gateway, y este decide si entrega, retiene o descarta; así el servidor no conoce la presencia del dispositivo. P2P no encaja para retener: se necesita un nodo intermedio, y con contenido cifrado de [extremo a extremo](#g-e2e) no puede leerlo.
 - **[Acordado]** Límites de tasa por app y por token, y tope de tamaño de payload.
-- **[Propuesto]** Quién paga el gateway por defecto y cómo se sostiene: ver 11.11 ([D-34](#d-34)).
+- **[Acordado]** Quién paga el gateway por defecto y cómo se sostiene: ver 11.11 ([D-34](#d-34)).
 
 ### 10.3 Teclado en pantalla
 
@@ -724,33 +795,33 @@ Un teléfono que no duerme bien no es un teléfono; por eso la suspensión es un
 ### 10.9 Cortafuegos: Frontera FireWall
 
 - **[Acordado]** CosmicOS lleva un cortafuegos propio escrito en Rust, llamado **Frontera FireWall** (nombre confirmado por el autor, 22 de octubre de 2026). Por ser un módulo de red, su licencia es AGPL-3.0 (11.6).
-- **[Propuesto]** **Qué es:** no filtra paquetes por sí mismo. Es un demonio (`cfronterad`) que traduce las reglas de red de cada app (lo que declara el manifiesto, limitado por los ajustes del usuario) a reglas del kernel (nftables, eBPF asociado al cgroup de cada app) y las mantiene. Filtra el kernel; Frontera es la política. Así no parsea tráfico y el TCB sigue pequeño.
-- **[Propuesto]** **Funciones iniciales:** (1) «sin red» sigue siendo un namespace de red vacío (4) y Frontera coordina el resto; (2) interruptores por app para datos móviles y Wi-Fi; (3) entrada bloqueada por defecto: nada escucha desde fuera salvo lo declarado; (4) registro de las conexiones de cada app en los logs (10.4).
-- **[Propuesto]** **Regla de oro:** el usuario puede restringir más que el manifiesto, nunca ampliar.
-- **[Propuesto]** **Lo que no hace al inicio:** filtrado por dominio (frágil por las CDN y el DNS), inspección profunda de paquetes y VPN.
-- **[Propuesto]** **Primer hito:** escribir un modelo mínimo de reglas y probarlo con dos apps aisladas, una con red permitida y otra sin ella, antes de ampliar funciones. D-28 no se discute hasta que ese hito funcione.
+- **[Acordado]** **Qué es:** no filtra paquetes por sí mismo. Es un demonio (`cfronterad`) que traduce las reglas de red de cada app (lo que declara el manifiesto, limitado por los ajustes del usuario) a reglas del kernel (nftables, eBPF asociado al cgroup de cada app) y las mantiene. Filtra el kernel; Frontera es la política. Así no parsea tráfico y el TCB sigue pequeño.
+- **[Acordado]** **Funciones iniciales:** (1) «sin red» sigue siendo un namespace de red vacío (4) y Frontera coordina el resto; (2) interruptores por app para datos móviles y Wi-Fi; (3) entrada bloqueada por defecto: nada escucha desde fuera salvo lo declarado; (4) registro de las conexiones de cada app en los logs (10.4).
+- **[Acordado]** **Regla de oro:** el usuario puede restringir más que el manifiesto, nunca ampliar.
+- **[Acordado]** **Lo que no hace al inicio:** filtrado por dominio (frágil por las CDN y el DNS), inspección profunda de paquetes y VPN.
+- **[Acordado]** **Primer hito:** escribir un modelo mínimo de reglas y probarlo con dos apps aisladas, una con red permitida y otra sin ella, antes de ampliar funciones. D-28 no se discute hasta que ese hito funcione.
 - **[Abierto]** [D-28](#d-28): Alcance de Frontera FireWall (después del primer hito).
 
 ### 10.10 Ajustes del dispositivo
 
-- **[Propuesto]** **Tres tipos de ajustes, tres sitios.** (1) **Ajustes de cada app:** dentro de su zona (`~/.var/capps/<app>/config`, sección 5), en el formato que la app quiera (por ejemplo, `QSettings`); no se comparten. (2) **Ajustes del sistema** (idioma, tema, brillo, red…): los guarda un servicio de Configuración (`csettingsd`, nombre propuesto) en `~/.var/daemons/csettingsd/`, con un **esquema tipado** que declara cada componente (clave, tipo, valor por defecto y quién puede leerla o escribirla); los cambios van por D-Bus con una señal de cambio. (3) **Preferencias que las apps necesitan leer** (idioma, esquema claro u oscuro, texto grande, reducción de movimiento): solo lectura, a través del broker y con la interfaz Settings de xdg-desktop-portal (`org.freedesktop.appearance`), para que las apps GTK y Qt existentes la entiendan sin cambios, hasta donde sé.
-- **[Propuesto]** Las apps nunca escriben ajustes del sistema ni ven los de otras apps. No hay una base de datos de ajustes compartida: dconf, hasta donde sé, es una base única y exigiría un filtro por app; el esquema propio da el mismo resultado con permisos por clave.
-- **[Propuesto]** Cada ajuste del sistema lleva una marca: **portable** (idioma, tema…) o **del dispositivo** (brillo, calibraciones). Los portables entran en la copia de seguridad (5.3) y se restauran también en otro modelo.
+- **[Acordado]** **Tres tipos de ajustes, tres sitios.** (1) **Ajustes de cada app:** dentro de su zona (`~/.var/capps/<app>/config`, sección 5), en el formato que la app quiera (por ejemplo, `QSettings`); no se comparten. (2) **Ajustes del sistema** (idioma, tema, brillo, red…): los guarda un servicio de Configuración (`csettingsd`, nombre propuesto) en `~/.var/daemons/csettingsd/`, con un **esquema tipado** que declara cada componente (clave, tipo, valor por defecto y quién puede leerla o escribirla); los cambios van por D-Bus con una señal de cambio. (3) **Preferencias que las apps necesitan leer** (idioma, esquema claro u oscuro, texto grande, reducción de movimiento): solo lectura, a través del broker y con la interfaz Settings de xdg-desktop-portal (`org.freedesktop.appearance`), para que las apps GTK y Qt existentes la entiendan sin cambios, hasta donde sé.
+- **[Acordado]** Las apps nunca escriben ajustes del sistema ni ven los de otras apps. No hay una base de datos de ajustes compartida: dconf, hasta donde sé, es una base única y exigiría un filtro por app; el esquema propio da el mismo resultado con permisos por clave.
+- **[Acordado]** Cada ajuste del sistema lleva una marca: **portable** (idioma, tema…) o **del dispositivo** (brillo, calibraciones). Los portables entran en la copia de seguridad (5.3) y se restauran también en otro modelo.
 - **[Abierto]** [D-32](#d-32): Formato del almacén de ajustes del sistema.
 
 ### 10.11 Cuentas y sincronización
 
-- **[Propuesto]** **No hay cuenta del proyecto** (sin identificadores, sección 19). Cada servicio externo es una «cuenta» que el usuario añade.
-- **[Propuesto]** **Protocolos abiertos, nada propio:** contactos por CardDAV, calendario y tareas por CalDAV, notas y archivos por WebDAV y mensajes por Matrix. Funcionan con un servidor autoalojado (por ejemplo, Nextcloud o Radicale) o con un proveedor.
-- **[Propuesto]** Contactos y calendario viven en proveedores del sistema que las apps leen por el broker con permiso; solo las apps esenciales de contactos y calendario hablan esos protocolos.
-- **[Propuesto]** **Secretos y credenciales** (tokens, contraseñas): un almacén de secretos del sistema, cifrado con la clave del usuario y aislado por app. Para que las bibliotecas existentes funcionen, expone la API Secret Service de D-Bus (que usa libsecret, hasta donde sé), filtrada por app en el proxy de D-Bus (7.2). El inicio de sesión OAuth va por el navegador del sistema (11).
-- **[Propuesto]** Las direcciones `@cmail.dev` de 11.10 son para quienes contribuyen al proyecto, no cuentas de los usuarios del sistema.
-- **[Propuesto]** Hay una ambigüedad en 10.2: el «GMS propio» incluye «sincronización de cuenta». Con lo anterior, debería entenderse como una sincronización opcional de ajustes y copias, nunca como una cuenta central.
+- **[Acordado]** **No hay cuenta del proyecto** (sin identificadores, sección 19). Cada servicio externo es una «cuenta» que el usuario añade.
+- **[Acordado]** **Protocolos abiertos, nada propio:** contactos por CardDAV, calendario y tareas por CalDAV, notas y archivos por WebDAV y mensajes por Matrix. Funcionan con un servidor autoalojado (por ejemplo, Nextcloud o Radicale) o con un proveedor.
+- **[Acordado]** Contactos y calendario viven en proveedores del sistema que las apps leen por el broker con permiso; solo las apps esenciales de contactos y calendario hablan esos protocolos.
+- **[Acordado]** **Secretos y credenciales** (tokens, contraseñas): un almacén de secretos del sistema, cifrado con la clave del usuario y aislado por app. Para que las bibliotecas existentes funcionen, expone la API Secret Service de D-Bus (que usa libsecret, hasta donde sé), filtrada por app en el proxy de D-Bus (7.2). El inicio de sesión OAuth va por el navegador del sistema (11).
+- **[Acordado]** Las direcciones `@cmail.dev` de 11.10 son para quienes contribuyen al proyecto, no cuentas de los usuarios del sistema.
+- **[Acordado]** Hay una ambigüedad en 10.2: el «GMS propio» incluye «sincronización de cuenta». Con lo anterior, debería entenderse como una sincronización opcional de ajustes y copias, nunca como una cuenta central.
 - **[Abierto]** [D-33](#d-33): Qué significa «sincronización de cuenta» en el GMS propio (10.2).
 
 ### 10.12 Periféricos
 
-- **[Propuesto]** **El soporte lo marca el kernel.** Como los módulos se cierran tras el arranque (3), la lista de drivers integrados o cargados en el arranque es la lista de periféricos soportados; un periférico que necesite otro driver no funciona, y las excepciones se deciden con una propuesta pública.
+- **[Acordado]** **El soporte lo marca el kernel.** Como los módulos se cierran tras el arranque (3), la lista de drivers integrados o cargados en el arranque es la lista de periféricos soportados; un periférico que necesite otro driver no funciona, y las excepciones se deciden con una propuesta pública.
 
 | Categoría | Cómo se soporta (hasta donde sé) | Nota |
 |---|---|---|
@@ -762,8 +833,19 @@ Un teléfono que no duerme bien no es un teléfono; por eso la suspensión es un
 | Cámaras web | UVC | |
 | Pantallas externas | DisplayPort por USB-C, según el hardware | El modo escritorio es posterior (13) |
 
-- **[Propuesto]** **Lista de periféricos probados**, mantenida por la comunidad en la documentación y organizada por dispositivo y modelo, con informes de los usuarios; sustituye a una lista cerrada.
+- **[Acordado]** **Lista de periféricos probados**, mantenida por la comunidad en la documentación y organizada por dispositivo y modelo, con informes de los usuarios; sustituye a una lista cerrada.
 - **[Abierto]** [D-35](#d-35): Lista inicial de drivers integrados.
+- **[Acordado]** **NearLink (SparkLink) — 23 de noviembre de 2026:** CosmicOS debe incluir su soporte para diferenciarse de Android y de otros Linux móviles. La pila (módulos y drivers) será un **proyecto separado**, que escribe el autor: en el kernel principal no hay equivalente a BlueZ. El autor piensa comprar un Huawei Mate 90 importado para estudiar HarmonyOS, comprobar si hay desbloqueo OEM u opciones de desarrollador, y probar NearLink; una placa BearPi es otro candidato para NearLink.
+
+### 10.13 Privilegios: `sudo`, `cauthd` y `cprivd`
+
+- **[Acordado]** El primer paquete con privilegios es un `sudo` con aislamiento: sigue siendo el **administrador total**, pero no puede tocar la memoria volátil ni las apps con etiqueta de seguridad (bancarias). Se apoya en Kernel Lockdown, cgroups, namespaces, Landlock y un dominio SELinux propio (2 de diciembre de 2026).
+- **[Acordado]** La política va **declarativa** (no en Lua) en `/etc/sudo.d/sudo.conf`, en TOML; la lectura vive en la biblioteca `libs/sudo-conf`. Se quitó `MAC_ADMIN` al sudo.
+- **[Acordado]** **`sudo` solo autoriza.** La lógica de verificación de permisos **no va dentro de `sps`** (menos superficie de ataque); `sps` recibe la luz verde y trabaja.
+- **[Acordado]** **Autenticación:** el PIN es siempre la base. Si hay biometría (facial, huella…), se elige antes que el PIN; el PIN se vuelve a pedir tras cierto número de fallos biométricos o en operaciones peligrosas. Hasta que haya dispositivos compatibles, `cauthd` funciona solo con PIN.
+- **[Acordado]** **`sudo` (cliente, `cprivd` y `cauthd`) va en la imagen base**, no como `.sps`, y se actualiza con el sistema (4 de diciembre de 2026).
+- **[Acordado]** Los **brokers** se separan por función (audio y video, autenticación…) en lugar de un `cbrokerd` grande, para evitar demonios enormes y complejos (3 de diciembre de 2026).
+- Estado: probado en QEMU (`cauthd`, `cprivd --dev`, `cauth-pin` y `sudo`; `sudo id` devuelve `uid=0`). `cauthd` y `cprivd` arrancan a mano hasta que existan las unidades de CinitD (7.4). El orden acordado el 4 de diciembre fue: probar sudo, luego las políticas SELinux y luego el motor de render y GPUI.
 
 ---
 
@@ -782,7 +864,7 @@ Un teléfono que no duerme bien no es un teléfono; por eso la suspensión es un
 - **[Acordado]** **Riesgo de la etapa 1:** hay dos linajes de Chromium que parchear (ungoogled-chromium para el navegador y el Chromium de Qt para el WebView), con lo que se duplican la superficie de ataque y el trabajo de parches hasta llegar a la etapa 2.
 - **[Acordado]** **Qué hay que construir.** Chromium no es una API de incrustación estable: el WebView de Android existe porque Google mantiene código propio de integración dentro del árbol de Chromium, y ese trabajo, aquí, sería de CosmicOS en cada actualización de Chromium. Por eso se propone ir por etapas: primero, **Qt WebEngine empaquetado como componente del sistema** (una sola copia, actualizada aparte de las apps y con los parches de privacidad de CosmicOS); más adelante, una integración propia sobre el árbol de ungoogled-chromium, detrás de la misma API para que las apps no cambien.
 - **[Acordado]** **Seguridad: aislados entre sí y de las demás apps, dentro del límite de la app anfitriona.** Los procesos del WebView (renderizador, GPU y red) los crea el launcher de esa app y heredan su namespace de red, su Landlock y su dominio SELinux: pueden ser más estrictos que la app (por ejemplo, un subdominio sin acceso a sus archivos), pero nunca más laxos. Así el WebView no puede darle a una app permisos que no tiene, y el permiso de red de la app se aplica solo a su WebView. El sandbox interno de Chromium (namespaces y seccomp) lo sustituye o complementa el del launcher; por comprobar.
-- **[Acordado]** **Apps GTK4 y de otros toolkits:** una app que no usa Qt no puede ni debe enlazar Qt WebEngine. **Ninguna app enlaza el motor:** las apps hablan con el componente por IPC mediante un cliente fino con ABI en C, neutral al toolkit, con adaptadores para Qt y GTK.
+- **[Acordado]** **Apps GPUI y de otros toolkits:** una app que no usa Qt no puede ni debe enlazar Qt WebEngine. **Ninguna app enlaza el motor:** las apps hablan con el componente por IPC mediante un cliente fino con ABI en C, neutral al toolkit, con adaptadores para Qt y para otros toolkits.
 - **[Acordado]** **API neutral desde el primer día**, estable y versionada con la ABI (7.1). Eso permite cambiar Qt WebEngine por la integración propia sin tocar a nadie. Como cada app tiene su propio socket de Wayland (9.2), el componente no puede acoplar una subsuperficie a la ventana de otra app: entrega los fotogramas como buffers compartidos (dmabuf) que la app presenta en su superficie, y devuelve entrada, portapapeles y accesibilidad por IPC. Si Qt WebView admite un backend propio, las apps Qt lo usarían sin cambios; si no, un adaptador propio (por comprobar).
 - **[Acordado]** El inicio de sesión (OAuth) se hace en el navegador del sistema, no en un WebView.
 - **[Acordado]** [PWAs](#g-pwa) como ciudadanos de primera clase en SPS para cubrir servicios web.
@@ -861,7 +943,7 @@ Para instalar CosmicOS hay que poder cambiar el sistema del dispositivo, y en la
 - **[Acordado]** **Revisión módulo por módulo** ([D-23](#d-23), 22 de octubre de 2026): antes de usar un módulo de Qt se revisa su licencia, y el SDK (LGPL) no incluye módulos solo GPL. Main y Space admiten cualquier licencia aprobada por la OSI; el repositorio muestra la licencia de cada app en sus metadatos, sin añadir campos al `Manifest.json` (6.3).
 - **[Acordado]** La regla aplica al **código propio**. Las **dependencias** con licencias permisivas (Smithay es MIT, y gran parte del ecosistema Rust) son compatibles con un proyecto GPL-3.0; vetarlas dejaría fuera casi todo.
 - **[Acordado]** Licencia del SDK: **LGPL-2.1** (9 de noviembre de 2026; antes se anotó LGPL-3.0), de modo que las apps que lo enlacen dinámicamente no tienen que ser GPL.
-- **[Propuesto]** Cada archivo propio lleva su cabecera `SPDX-License-Identifier`, y el campo `license` de cada crate de Cargo coincide con el `LICENSE` de su repositorio ([D-47](#d-47)). Las licencias de las dependencias se vigilan con `cargo-deny` (aún sin preparar).
+- **[Acordado]** Cada archivo propio lleva su cabecera `SPDX-License-Identifier`, y el campo `license` de cada crate de Cargo coincide con el `LICENSE` de su repositorio ([D-47](#d-47)). Las licencias de las dependencias se vigilan con `cargo-deny` (aún sin preparar).
 - **[Acordado]** **Consecuencia de DCO sin CLA** (abajo, punto 2 de la gobernanza): nadie puede relicenciar el código ajeno ni ofrecer una doble licencia comercial con él. Esto choca con el interés comercial que motivó la revisión de licencias; ver [D-48](#d-48).
 - **[Acordado]** **Main y Space solo aceptan código abierto;** las apps propietarias van al repositorio MTL (8.1) o a repositorios de terceros (11.5). ([D-13](#d-13), 22 de octubre de 2026)
 - **[Acordado]** **Gobernanza mínima** (adoptada el 20 de octubre de 2026):
@@ -886,6 +968,9 @@ Para instalar CosmicOS hay que poder cambiar el sistema del dispositivo, y en la
   6. Drivers upstream para el resto del hardware (ver el riesgo de hardware en 15).
 - **[Acordado]** Familias de dispositivos candidatas al inicio: **Pixel y Motorola** (por ser fáciles de desbloquear y tener el mayor ecosistema de ROMs personalizadas) y **los teléfonos centrados en el usuario, como Fairphone** (21 de octubre de 2026). Todas se evalúan con los mismos criterios de arriba.
 - **[Aplazado]** [D-16](#d-16): Modelo concreto de dispositivo objetivo. A la espera de confirmación y de dinero para probar en hardware real; orden tentativo: Motorola, después Pixel y Fairphone solo si se consigue a buen precio de importación.
+- **[Acordado]** **Orden de decisión (18 de noviembre de 2026):** no se añade soporte de dispositivos hasta que el sistema arranque en QEMU y llegue a tty5 estable. Eso ocurrió el 27 de noviembre de 2026; la interfaz sigue sin terminar y la compra de hardware depende del dinero (D-16).
+- **[Acordado]** **Nota del 9 de diciembre de 2026 (sin verificar):** el autor trajo una lista, producida por un asistente de IA a partir de listas de CalyxOS y otras fuentes, de modelos con rebloqueo mediante `avb_custom_key`: Moto G34, G45, G84, G 5G (2024), G32, G42 y G52; Fairphone 3 a 6; SHIFTphone 6mq y 8; Nothing Phone (1), (2), (3), (3a) y (4a); Sony Xperia 1 II/V/VI, 5 II/IV y 10 V; OnePlus 6 y 6T. **No entra en la matriz** hasta comprobarlo por modelo: `fastboot getvar all`, `fastboot flashing get_unlock_ability` y guías del propio modelo. Cautelas: en Sony hay que cuidar el índice de rollback; en OnePlus, a partir de la serie 7, desaparece el rebloqueo con llaves de terceros (según esa misma lista).
+- **[Acordado]** Orden para elegir el primer dispositivo: (1) soporte del SoC en el kernel principal (árbol de dispositivos, GPU y módem en postmarketOS), (2) rebloqueo con clave propia confirmado por alguien que lo haya hecho, (3) precio y disponibilidad en Colombia.
 
 #### Matriz de dispositivos (borrador del 21 de octubre de 2026)
 
@@ -914,7 +999,6 @@ Leyenda: **V** = verificado en una fuente consultada; **?** = no verificado (por
 **Cómo se entra a la matriz:** todo teléfono que se proponga (Fairphone, PinePhone, Volla, etc.) se evalúa con los seis criterios y la regla práctica de arriba; el que no complete la fila de verificaciones no se compra para el proyecto.
 
 **Lectura del borrador:**
-
 - **No hay candidato limpio hoy.** Pixel cumple el criterio 1 (re-bloqueo con clave propia) pero tiene el soporte upstream más flojo; Motorola con Snapdragon tiene el mejor soporte upstream de la tabla, pero el re-bloqueo con clave propia es el eslabón débil. Es justo el conflicto entre los criterios 1 y 6 señalado arriba.
 - **Qué falta para decidir:** (1) comprobar, por modelo concreto de Motorola, si re-bloquea con una clave AVB propia en un equipo de prueba; (2) revisar la página del dispositivo en postmarketOS y el estado de su kernel principal; (3) elegir modelos de gama media-alta de los últimos 2 o 3 años para tener soporte del SoC.
 - **Teléfonos centrados en el usuario (Fairphone y similares):** ver la tabla siguiente; son una familia objetivo y no solo una plataforma de desarrollo.
@@ -926,35 +1010,37 @@ Sin apps no hay usuarios, y sin usuarios no hay apps. Borrador de cómo romper e
 
 - **[Acordado]** **Web primero:** las PWAs (11) con el WebView del sistema cubren los servicios web sin esperar a las apps nativas.
 - **[Acordado]** **Apps esenciales propias:** teléfono y SMS, cámara, galería, mensajería, archivos, ajustes y navegador. Sin ellas el teléfono no es usable; marcan el primer hito móvil (13).
-- **[Acordado]** **Reutilizar el ecosistema Linux móvil:** existen muchas apps adaptativas en GTK4/libadwaita y Qt/Kirigami que se pueden recompilar como `.sps` desde su fuente. Un **importador** que convierta los permisos del manifiesto de Flatpak (`finish-args`) en un borrador del `Manifest.json` ahorraría mucho trabajo; el borrador sigue siendo una solicitud que se revisa por PR (8.1), y la revisión humana es el cuello de botella.
+- **[Acordado]** **Reutilizar el ecosistema Linux móvil:** existen muchas apps adaptativas en GTK4/libadwaita y Qt/Kirigami que se pueden recompilar como `.sps` desde su fuente (con GTK4 retirado del sistema, las apps GTK tendrían que llevar su propio toolkit: queda por decidir si se aceptan). Un **importador** que convierta los permisos del manifiesto de Flatpak (`finish-args`) en un borrador del `Manifest.json` ahorraría mucho trabajo; el borrador sigue siendo una solicitud que se revisa por PR (8.1), y la revisión humana es el cuello de botella.
 - **[Acordado]** **Aliados:** clientes de Matrix y de Signal, y proyectos como postmarketOS, Phosh y Plasma Mobile, para apps y hardware.
 - **[Acordado]** **Público inicial** (desarrolladores y entusiastas de Linux): ellos portan sus propias apps, así que un SDK, una documentación y un `sps --create-package` sencillos son el producto durante esta fase.
 - **[Acordado]** **Criterio de «uso diario»:** cinco personas del equipo usan CosmicOS como teléfono principal durante un mes (llamadas, SMS, datos móviles, cámara, mensajería y mapas). ([D-17](#d-17), 22 de octubre de 2026)
+- **[Acordado]** **Competencia (18 de noviembre de 2026):** el autor descubrió Denial OS (kernel Linux «Perpetua» 7.3, con soporte para Redmagic 11 Pro, OnePlus 12R, Motorola Edge 70 y OnePlus Pad 4, según lo que le consta). No cambia la dirección del proyecto; sí confirma que hay quien persigue una idea cercana.
 
 ### 11.9 Documentación para desarrolladores
 
-- **[Propuesto]** **Documentación como código:** en Markdown, dentro del repositorio, versionada junto con la ABI (7.1) y en español e inglés (9.5).
-- **[Propuesto]** **Contenido inicial:** (1) referencia del SDK (generada con rustdoc y con la documentación de Qt); (2) guía de empaquetado con `sps --create-package` y del `Manifest.json`; (3) tutorial «tu primera app» con Qt/QML y con Rust; (4) ejemplos mínimos por clase de app; (5) guía de seguridad (qué puede y qué no puede hacer una app dentro del sandbox, y cómo pedir permisos); (6) guía del entorno de prueba con QEMU ARM64 (13).
-- **[Propuesto]** Un ejemplo que no compila en el CI no se publica.
+- **[Acordado]** **Documentación como código:** en Markdown, dentro del repositorio, versionada junto con la ABI (7.1) y en español e inglés (9.5).
+- **[Acordado]** **Contenido inicial:** (1) referencia del SDK (generada con rustdoc y con la documentación de Qt); (2) guía de empaquetado con `sps --create-package` y del `Manifest.json`; (3) tutorial «tu primera app» con Qt/QML y con Rust; (4) ejemplos mínimos por clase de app; (5) guía de seguridad (qué puede y qué no puede hacer una app dentro del sandbox, y cómo pedir permisos); (6) guía del entorno de prueba con QEMU ARM64 (13).
+- **[Acordado]** Un ejemplo que no compila en el CI no se publica.
 - **[Abierto]** [D-31](#d-31): Plataformas de documentación y comunidad.
 
 ### 11.10 Comunidad
 
-- **[Propuesto]** **Chat principal:** Matrix (abierto y coherente con el proyecto), con espacios por tema.
+- **[Acordado]** **Chat principal:** Matrix (abierto y coherente con el proyecto), con espacios por tema.
 - **[Acordado]** **Las decisiones importantes nunca se toman en Discord:** se toman en Matrix y por correo (decisión del autor, 24 de octubre de 2026).
-- **[Propuesto]** **Discord solo como puerta de entrada** ([D-36](#d-36)): el autor quiere llegar a una comunidad más grande y acepta que es propietario y poco seguro. Reglas: sin decisiones, sin informes de seguridad (esos van a `SECURITY.md`, 11.6), sin claves ni datos privados, un mensaje fijado que lleve a Matrix, al foro y a las listas, moderadores desde el primer día y un resumen de lo útil en el foro buscable, porque lo dicho en Discord no queda archivado de forma pública. Hasta donde sé existen puentes entre Matrix y Discord; no verifiqué cuál convendría.
-- **[Propuesto]** **Correo del proyecto** ([D-37](#d-37)): direcciones `<usuario>@cmail.dev` para quienes desarrollan el sistema o contribuyen de forma ocasional, a la manera de las direcciones del kernel. Condiciones: (1) empezar con **alias de reenvío**, no con buzones, para no cargar con el alojamiento ni la entregabilidad del correo; (2) **nunca obligatorio** para contribuir (el `Signed-off-by` admite cualquier correo real, 11.6); (3) dominio y servidores a nombre de la organización, no de una persona (11.6); (4) claves PGP publicadas bajo el dominio con WKD (hasta donde sé, permite descubrir claves por dominio), en línea con una identidad sin cuenta de GitHub (8.2); (5) **no es una cuenta del sistema ni de los usuarios** (10.11). No verifiqué que el dominio `cmail.dev` esté disponible ni quién lo posee.
-- **[Propuesto]** **«Interna» no debería significar privada:** las decisiones técnicas van en listas de correo públicas con archivo abierto, por el principio 6 (abierto y auditable) y porque, hasta donde sé, así lo hace el kernel. Lo privado queda para los incidentes de seguridad (8.6) y los asuntos personales.
-- **[Propuesto]** **Foro libre** para lo que deba quedar buscable, y reuniones públicas periódicas (propongo mensuales) con acta publicada.
-- **[Propuesto]** **Guía de contribución** y etiquetas de «buen primer issue»; el código de conducta ya está acordado (11.6).
-- **[Propuesto]** **Transparencia:** las decisiones viven en el registro de la sección 14.
+- **[Acordado]** **Discord solo como puerta de entrada** ([D-36](#d-36)): el autor quiere llegar a una comunidad más grande y acepta que es propietario y poco seguro. Reglas: sin decisiones, sin informes de seguridad (esos van a `SECURITY.md`, 11.6), sin claves ni datos privados, un mensaje fijado que lleve a Matrix, al foro y a las listas, moderadores desde el primer día y un resumen de lo útil en el foro buscable, porque lo dicho en Discord no queda archivado de forma pública. Hasta donde sé existen puentes entre Matrix y Discord; no verifiqué cuál convendría.
+- **[Acordado]** **Correo del proyecto** ([D-37](#d-37)): direcciones `<usuario>@cmail.dev` para quienes desarrollan el sistema o contribuyen de forma ocasional, a la manera de las direcciones del kernel. Condiciones: (1) empezar con **alias de reenvío**, no con buzones, para no cargar con el alojamiento ni la entregabilidad del correo; (2) **nunca obligatorio** para contribuir (el `Signed-off-by` admite cualquier correo real, 11.6); (3) dominio y servidores a nombre de la organización, no de una persona (11.6); (4) claves PGP publicadas bajo el dominio con WKD (hasta donde sé, permite descubrir claves por dominio), en línea con una identidad sin cuenta de GitHub (8.2); (5) **no es una cuenta del sistema ni de los usuarios** (10.11). No verifiqué que el dominio `cmail.dev` esté disponible ni quién lo posee.
+- **[Acordado]** **«Interna» no debería significar privada:** las decisiones técnicas van en listas de correo públicas con archivo abierto, por el principio 6 (abierto y auditable) y porque, hasta donde sé, así lo hace el kernel. Lo privado queda para los incidentes de seguridad (8.6) y los asuntos personales.
+- **[Acordado]** **Foro libre** para lo que deba quedar buscable, y reuniones públicas periódicas (propongo mensuales) con acta publicada.
+- **[Acordado]** **Guía de contribución** y etiquetas de «buen primer issue»; el código de conducta ya está acordado (11.6).
+- **[Acordado]** **Transparencia:** las decisiones viven en el registro de la sección 14.
 - **[Abierto]** [D-31](#d-31): Plataformas de documentación y comunidad.
+- **[Acordado]** **Sitio web del proyecto (9 y 11 de noviembre de 2026):** bajo `github.io` (OpenCosmicProject), con estética Material 3 y un toque de *liquid glass*, hecho con JS, Angular, AnimeJS, HTML y CSS; dinámico (se actualiza con cada miembro, estrella, PR, commit, merge y release) e interactivo. Aún no existe.
 
 ### 11.11 Modelo de financiación
 
-- **[Propuesto]** **Principio:** ni telemetría, ni publicidad, ni datos de los usuarios como fuente de ingresos (sección 19). Depender de una sola vía sería un riesgo para la continuidad (11.6).
-- **[Propuesto]** **Vías posibles:** (1) donaciones recurrentes; (2) subvenciones y fondos para software libre (por ejemplo, NLnet, que hasta donde sé financia proyectos de software libre; no verifiqué sus condiciones); (3) servicios de pago opcionales: una cuota para las empresas que publican en MTL (por la verificación de identidad y la revisión de manifiestos), soporte para empresas y un gateway con límites más altos; (4) acuerdos con fabricantes para dispositivos con CosmicOS, más adelante (11.4); (5) una fundación como receptora del dinero (D-14).
-- **[Propuesto]** **Gateway push:** el software es AGPL y autoalojable (10.2). El proyecto ofrece una instancia por defecto con límites generosos pero finitos, sostenida con las vías anteriores; cualquiera puede apuntar el dispositivo a otro gateway desde Configuración. El coste por mensaje debería ser bajo (es una señal de despertar), pero no lo he medido.
+- **[Acordado]** **Principio:** ni telemetría, ni publicidad, ni datos de los usuarios como fuente de ingresos (sección 19). Depender de una sola vía sería un riesgo para la continuidad (11.6).
+- **[Acordado]** **Vías posibles:** (1) donaciones recurrentes; (2) subvenciones y fondos para software libre (por ejemplo, NLnet, que hasta donde sé financia proyectos de software libre; no verifiqué sus condiciones); (3) servicios de pago opcionales: una cuota para las empresas que publican en MTL (por la verificación de identidad y la revisión de manifiestos), soporte para empresas y un gateway con límites más altos; (4) acuerdos con fabricantes para dispositivos con CosmicOS, más adelante (11.4); (5) una fundación como receptora del dinero (D-14).
+- **[Acordado]** **Gateway push:** el software es AGPL y autoalojable (10.2). El proyecto ofrece una instancia por defecto con límites generosos pero finitos, sostenida con las vías anteriores; cualquiera puede apuntar el dispositivo a otro gateway desde Configuración. El coste por mensaje debería ser bajo (es una señal de despertar), pero no lo he medido.
 - **[Abierto]** [D-34](#d-34): Financiación y gateway push por defecto.
 
 ### 11.12 Herramientas USB: `cosmic-fastboot`, `cad` y `cosmic-usb`
@@ -963,10 +1049,10 @@ Sin apps no hay usuarios, y sin usuarios no hay apps. Borrador de cómo romper e
 - **[Acordado]** `cosmic-usb` usa `rusb` (libusb). El USB se esconde tras una interfaz pequeña, para poder cambiar a `nusb` (Rust puro) sin tocar los clientes.
 - **[Acordado]** `cosmic-fastboot` (con `cfastboot` como alias opcional) es **parcialmente compatible con el fastboot de Android**: los comandos estándar (`getvar`, `flash`, `erase`, `reboot`, `flashing unlock` y `flashing lock`) se mantienen tal cual, y las extensiones van aparte: `--oem-unlock` (sirve para cualquier bootloader con camino de desbloqueo; si hace falta un código, lo pide), `--oem-get-data` y `--oem-lock`.
 - **[Acordado]** `--oem-lock` pide el código de compilación exacto de la versión de CosmicOS instalada e inyecta las claves en el bootloader.
-- **[Propuesto]** Solo se usan los caminos de desbloqueo que ofrece el propio fabricante (por ejemplo, en Motorola, el código que se obtiene en su web); sin exploits. Si el bootloader no tiene camino, el cliente lo dice. Antes de bloquear, comprueba que la clave de arranque está instalada y se niega si no, porque bloquear con una imagen no reconocida deja el teléfono inservible. Desbloquear borra los datos (11.4).
+- **[Acordado]** Solo se usan los caminos de desbloqueo que ofrece el propio fabricante (por ejemplo, en Motorola, el código que se obtiene en su web); sin exploits. Si el bootloader no tiene camino, el cliente lo dice. Antes de bloquear, comprueba que la clave de arranque está instalada y se niega si no, porque bloquear con una imagen no reconocida deja el teléfono inservible. Desbloquear borra los datos (11.4).
 - **[Acordado]** **Limitaciones de `cad`:** desactivado por defecto y solo en modo Desarrollador (12); autenticación por clave; sin acceso por red (nada de ADB por TCP) al inicio; solo con el dispositivo desbloqueado por el usuario; demonio propio con nombre `c<nombre>d` y su propio dominio SELinux.
 - **[Acordado]** Aplazados (7.7): no entran en el primer hito. Hasta tener un teléfono físico (D-16), `android-tools` sirve para flashear Motorola y Pixel.
-- **[Propuesto]** **Estado y API (9 de noviembre de 2026):** `cosmic-fastboot` no compila todavía: `commands/mod.rs` declara siete módulos (`flash`, `erase`, `lock`, `unlock`, `reboot`, `getvar`, `oem`) cuyos archivos no existen, y llama a `UsbTransport::scan_fastboot_devices()`, que `cosmic-usb` no tiene (solo `scan_devices()`). Como `cosmic-usb` es la capa común de `cosmic-fastboot` y `cad`, conviene que `scan_devices()` sea genérico y que el filtro «esto es fastboot» (clase e interfaz USB) viva en el cliente. Hasta que compile, queda fuera del workspace (8.7). No conviene rellenar `lock`, `unlock` ni `oem` con funciones vacías que devuelvan «bien»: un `--oem-lock` que no bloquea es peor que uno que falla; usar `todo!()`.
+- **[Acordado]** **Estado y API (9 de noviembre de 2026):** `cosmic-fastboot` no compila todavía: `commands/mod.rs` declara siete módulos (`flash`, `erase`, `lock`, `unlock`, `reboot`, `getvar`, `oem`) cuyos archivos no existen, y llama a `UsbTransport::scan_fastboot_devices()`, que `cosmic-usb` no tiene (solo `scan_devices()`). Como `cosmic-usb` es la capa común de `cosmic-fastboot` y `cad`, conviene que `scan_devices()` sea genérico y que el filtro «esto es fastboot» (clase e interfaz USB) viva en el cliente. Hasta que compile, queda fuera del workspace (8.7). No conviene rellenar `lock`, `unlock` ni `oem` con funciones vacías que devuelvan «bien»: un `--oem-lock` que no bloquea es peor que uno que falla; usar `todo!()`.
 - **[Abierto]** [D-42](#d-42): nombre del demonio de `cad`, reparto exacto con `cosmic-flash`, soporte de imágenes dispersas (5.6) y soporte de Windows y macOS en el cliente.
 
 ---
@@ -975,9 +1061,9 @@ Sin apps no hay usuarios, y sin usuarios no hay apps. Borrador de cómo romper e
 
 - **[Acordado]** Al crear el usuario se elige entre **sudo (desarrollador)** o **usuario normal**.
 - **[Acordado]** **El home lleva el nombre de usuario que la persona elige** en el asistente de primer uso (`/home/<usuario>`), a diferencia del «home raro» de los teléfonos Android (7 de noviembre de 2026).
-- **[Propuesto]** **Nombre de usuario:** las reglas de Linux (minúsculas, números, `_` y `-`, empezando por letra, máximo 32 caracteres) y sin nombres reservados (`root`, usuarios del sistema). Aparte hay un **nombre para mostrar** libre (con tildes, mayúsculas y emojis), que es el que ve la interfaz.
-- **[Propuesto]** **Privacidad frente a las apps:** dentro del sandbox, `$HOME` apunta a la carpeta de la propia app (`~/.var/capps/<app>`), no al home real, para que el nombre de usuario (a veces el nombre real) no se filtre a cada app (19).
-- **[Propuesto]** **Rutas:** nada de rutas absolutas con el nombre en el código, la configuración ni los manifiestos; siempre `$HOME` y las variables XDG, como pide 12.1.
+- **[Acordado]** **Nombre de usuario:** las reglas de Linux (minúsculas, números, `_` y `-`, empezando por letra, máximo 32 caracteres) y sin nombres reservados (`root`, usuarios del sistema). Aparte hay un **nombre para mostrar** libre (con tildes, mayúsculas y emojis), que es el que ve la interfaz.
+- **[Acordado]** **Privacidad frente a las apps:** dentro del sandbox, `$HOME` apunta a la carpeta de la propia app (`~/.var/capps/<app>`), no al home real, para que el nombre de usuario (a veces el nombre real) no se filtre a cada app (19).
+- **[Acordado]** **Rutas:** nada de rutas absolutas con el nombre en el código, la configuración ni los manifiestos; siempre `$HOME` y las variables XDG, como pide 12.1.
 - **[Abierto]** [D-45](#d-45): el sistema base es de solo lectura, así que `passwd` y `shadow` deben vivir en la zona de datos o en una capa escribible. Falta decidir dónde y cómo se leen durante el arranque.
 - **[Acordado]** El sudo no puede afectar a las apps con la etiqueta `<bancario>` o derivadas.
 - **[Acordado]** Implementarlo con SELinux: el dominio de root no tiene permiso para `ptrace`, `/proc/<pid>/mem` ni para escribir en el directorio de esas apps.
@@ -1003,7 +1089,7 @@ Sin apps no hay usuarios, y sin usuarios no hay apps. Borrador de cómo romper e
 
 1. **Launcher en Rust** *(acordado como primer paso)*: lee el manifiesto → namespaces + Landlock + seccomp → `exec`. Se prueba con una app que intente escapar (leer `~/.ssh`, abrir un socket).
 2. Esquema de `Manifest.json` y sistema de firmas.
-3. Repositorio mínimo (GitHub Actions + cosign + índice TUF estático).
+3. Repositorio mínimo (GitHub Actions + cosign + índice TUF estático). *En la práctica, sustituido el 8 de diciembre de 2026 por el catálogo PostgreSQL y el índice firmado de 8.10; TUF queda como objetivo.*
 4. Primeras apps nativas y demonios (notificaciones, logging, broker de permisos y WebView del sistema) en un entorno de desarrollo sobre **Atomic Linux de escritorio** (con emulación ARM64) y con pruebas en el móvil objetivo.
 5. PhanteonWM y CreationDE sobre ese mismo entorno.
 6. Poda del kernel y hardening *(acordado como paso posterior al launcher)*.
@@ -1013,29 +1099,41 @@ Sin apps no hay usuarios, y sin usuarios no hay apps. Borrador de cómo romper e
 
 - **[Acordado]** **Móvil primero, escritorio después** (decisión del autor, 21 de octubre de 2026). Con la restricción a ARM64 y RISC-V, un escritorio exigiría portátiles ARM, que son caros y escasos; los teléfonos son más fáciles de conseguir. El escritorio de Atomic Linux es el entorno de desarrollo y de pruebas (con emulación o placas ARM), no el producto.
 - **[Acordado]** Para que «móvil primero» no dependa de que todos los muros externos caigan a la vez (VoLTE, bootloader, atestación, DRM), el primer hito en teléfono se define con criterios de salida: usable a diario por el autor, llamadas y SMS con VoLTE, mensajería (Matrix y Signal), actualizaciones A/B con rollback y copia de seguridad. Las apps bancarias y el streaming protegido quedan fuera del primer hito.
-- **[Propuesto]** **Llamadas de emergencia como criterio de salida** del primer hito en teléfono (1.1): no se recomienda usar un dispositivo como teléfono principal sin tenerlas verificadas con el operador; mientras no lo estén, el sistema muestra un aviso permanente y la documentación lo dice.
-- **[Propuesto]** **Plataformas de desarrollo antes del teléfono:** el modelo de seguridad (launcher, `kernel.root`, CinitD, SPS, Frontera) se prueba antes en QEMU ARM64 y en Atomic Linux de escritorio (paso 4) y, si hace falta, en una placa con buen soporte del kernel principal, sin esperar al teléfono. No cambia la decisión de móvil primero.
-- **[Propuesto]** **RISC-V:** hasta donde sé no hay teléfonos RISC-V con GPU, módem, cámara y batería bien soportados. Se mantiene como arquitectura admitida, sin dispositivo móvil objetivo; se usa en QEMU y en placas.
+- **[Acordado]** **Llamadas de emergencia como criterio de salida** del primer hito en teléfono (1.1): no se recomienda usar un dispositivo como teléfono principal sin tenerlas verificadas con el operador; mientras no lo estén, el sistema muestra un aviso permanente y la documentación lo dice.
+- **[Acordado]** **Plataformas de desarrollo antes del teléfono:** el modelo de seguridad (launcher, `kernel.root`, CinitD, SPS, Frontera) se prueba antes en QEMU ARM64 y en Atomic Linux de escritorio (paso 4) y, si hace falta, en una placa con buen soporte del kernel principal, sin esperar al teléfono. No cambia la decisión de móvil primero.
+- **[Acordado]** **RISC-V:** hasta donde sé no hay teléfonos RISC-V con GPU, módem, cámara y batería bien soportados. Se mantiene como arquitectura admitida, sin dispositivo móvil objetivo; se usa en QEMU y en placas.
+
+**Hitos alcanzados desde la v0.3.0**
+
+- **27 de noviembre de 2026:** el sistema arranca en QEMU (aarch64 `virt`) hasta tty5 con `csh`, lanzado por `cinitd`.
+- **30 de noviembre de 2026:** la imagen GPT con UKI arranca por UEFI (EDK2); coreutils de GNU funcionan en tty5 del initrd.
+- **4 de diciembre de 2026:** `sudo` con `cauthd` y `cprivd` funciona en QEMU.
+- **7 de diciembre de 2026:** PhanteonWM arranca por DRM/KMS (virtio-gpu), crea el socket `wayland-1` y levanta libinput.
+- **8 y 9 de diciembre de 2026:** `sps` y `sps-engine` en la imagen base; `sps -Sy` con índice firmado probado de punta a punta; red por DHCP y hora por EFI en QEMU; flujo de publicación del repositorio (8.10).
+
 
 ### 13.1 Estado de implementación
 
-A fecha del 9 de noviembre de 2026 el código está **publicado** en la organización `Open-Cosmic-Project` (8.7), con un crate o módulo por cada componente y los defconfig del kernel para arm64 y riscv64. **Andamiaje** significa que existe la estructura; no sé cuánto código funcional hay dentro de cada uno, y quien lo sepa debe corregir esta tabla.
+A fecha del 9 de diciembre de 2026 el código está **publicado** en la organización `Open-Cosmic-Project` (8.7), con un crate o módulo por cada componente y los defconfig del kernel para arm64 y riscv64. **Andamiaje** significa que existe la estructura; no sé cuánto código funcional hay dentro de cada uno, y quien lo sepa debe corregir esta tabla.
 
 | Componente | Estado | Primer hito comprobable | Paso |
 |---|---|---|---|
-| CinitD | Andamiaje | Arranca en QEMU, lanza `kernel.root` y recoge huérfanos | 1 (apoyo) |
-| `kernel.root` | Andamiaje | Supervisa y reinicia un servicio de prueba en QEMU | 1 (apoyo) |
+| CinitD | Funciona en QEMU: PID 1 que lanza `kernel.root` y `csh` en tty5; falta el supervisor con unidades TOML y que sea modular (7.4) | Arranca en QEMU, lanza `kernel.root` y recoge huérfanos | 1 (apoyo) |
+| `kernel.root` | Esqueleto | Supervisa y reinicia un servicio de prueba en QEMU | 1 (apoyo) |
 | Launcher en Rust | Andamiaje | Una app que intenta escapar del sandbox falla y queda registrada (7.3) | 1 |
 | Orquestador en Go | Andamiaje | Lee un manifiesto validado y llama al launcher | 1 y 2 |
-| SPS y `.sps` | Andamiaje | Empaqueta e instala una app de ejemplo | 2 |
-| Repositorio y TUF | Andamiaje | Índice estático firmado | 3 |
+| SPS y `.sps` | Funciona en lo básico: CLI (Go) y `sps-engine` (Rust) en la imagen; construir, firmar, instalar, quitar, consultar y `-Sy` verificado; `sps.sps` se autoactualiza. Falta `-S` desde el repositorio y `-Syu` (6.4) | Empaqueta e instala una app de ejemplo desde el repositorio | 2 |
+| Repositorio (catálogo, índice firmado y mirror) | Scripts y flujo probados con claves y base desechables; mirror Alpine sirviendo archivos. Falta provisionar PostgreSQL en la mirror y publicar el primer índice real; la SQLite derivada y TUF no están hechos (8.10) | `sps -Sy` en QEMU acepta el índice real | 3 |
 | Frontera FireWall | Andamiaje | Modelo mínimo de reglas con dos apps aisladas, una con red y otra sin ella | 4 |
-| Demonios (`clogd`, `cnotifd`, `cpushd`, `cbrokerd`, `cboard`) | Andamiaje | Cada uno funciona en el entorno de desarrollo | 4 |
+| Demonios (`clogd`, `cnotifd`, `cpushd`, `cboard`) y brokers por función | Andamiaje | Cada uno funciona en el entorno de desarrollo | 4 |
 | WebView del sistema | Solo diseño | Etapa 1 con Qt WebEngine | 4 |
-| PhanteonWM y CreationDE | Andamiaje | Sesión mínima sobre Atomic Linux de escritorio | 5 |
+| PhanteonWM y CreationDE | PhanteonWM arranca en QEMU por DRM/KMS y levanta `wayland-1` y libinput; CreationDE es un `Hello, World!` en C++ (toolkit en D-49) | Sesión mínima sobre QEMU y sobre Atomic Linux de escritorio | 5 |
 | `cosmic-splash` | Andamiaje | Cede la pantalla al compositor sin parpadeo (5.4) | 5 |
-| Kernel podado | Publicado en `Kernel` (`linux/`): Linux 6.18.60 LTS con `arch/` y `fs/hostfs` purgados; arm64 compila hasta `Image.gz` (7 de noviembre); riscv64 sin probar; falta comprobar que `purge-arch.sh` reproduce el árbol (3) | Configuración endurecida que arranca | 6 |
-| Sistema de construcción (`cosmic-build`) | Funciona: `milestone1` compila desde un árbol sincronizado con `repo`; frontend en Go; los binarios de Rust y Go aún se compilan para el PC y no para ARM64, y el canal por defecto es `nebula` (8.8) | Compilación cruzada y reproducible en contenedor | 1 (apoyo) |
+| Kernel podado | Publicado en `Kernel` (`linux/`): Linux 6.18.60 LTS con `arch/` y `fs/hostfs` purgados; arm64 arranca en QEMU con lockdown, Landlock y SELinux inicializados; riscv64 sin probar; falta comprobar que `purge-arch.sh` reproduce el árbol (3) | Configuración endurecida que arranca | 6 |
+| Sistema de construcción (`cosmic-build`) | Funciona: `all` compila la base para arm64 desde un árbol limpio y genera `.efi` e imagen GPT que arrancan en QEMU; sysroot propio; riscv64 sin probar (8.8) | Compilación cruzada y reproducible en contenedor | 1 (apoyo) |
+| `sudo`, `cauthd`, `cprivd` | Funcionan en QEMU con PIN; se arrancan a mano (10.13) | `sudo id` devuelve `uid=0` con la política de `sudo.conf` | 4 |
+| `csh` y utilidades base | Funcionan en tty5: coreutils de GNU (unos 102 enlaces) y 30 binarios de utilidades base | Shell interactiva y comandos básicos en la imagen | 1 (apoyo) |
+| Red y hora en QEMU | Funcionan: DHCP por `virtio-net` y hora por EFI (3, 5.2) | `10.0.2.15` y fecha correcta en la invitada | 4 |
 | Repositorios, manifiesto y perfil | Publicados: 13 repositorios más `.github`; `repo sync -g desktop-dev` y `cargo check` desde cero funcionan (9 de noviembre) (8.5, 8.9) | El CI nocturno en un servidor limpio | 1 (apoyo) |
 | Instalación y asistente de primer uso | Solo diseño (5.6) | Flashear el bundle en un teléfono y crear el usuario | 7 |
 | `cosmic-fastboot`, `cad`, `cosmic-usb` | Andamiaje (C y Rust); `cosmic-fastboot` no compila: faltan siete módulos de comandos y una función de `cosmic-usb` (11.12) | Flashear un teléfono real (11.12) | 7 |
@@ -1055,26 +1153,24 @@ Las decisiones pendientes viven aquí, no en el texto: la 14.1 es lo que sigue v
 |---|---|---|---|---|
 | <a id="d-11"></a>D-11 | Calendario de apagado de 2G/3G | 11.3 | Abierto | Búsqueda del 22 de octubre de 2026. **Colombia:** Tigo apagó el 2G en noviembre de 2022 y Claro estaba completando el suyo en febrero de 2023 (prensa de 2022 y 2023); un listado de cierres (thingsdata, octubre de 2026) da el apagado del **3G de Tigo Colombia el 1 de diciembre de 2027**, como fecha planificada y sujeta a cambios; para Claro y Movistar no encontré fecha publicada y no consulté WOM. No pude leer el documento de la CRC sobre modernización de redes. **Mundo:** en Europa está casi terminado (algunos operadores con fechas hasta 2028), en EE. UU. terminó (AT&T, T-Mobile y Verizon), en Asia-Pacífico está mayormente apagado, Canadá cierra el 1 de marzo de 2027 (Bell y Telus) y en Latinoamérica la mayoría de los operadores no tiene fecha. **Consecuencia:** con el 2G ya apagado en Colombia, la voz depende del 3G o de VoLTE; con el 3G de Tigo planificado para finales de 2027, VoLTE es obligatorio para el dispositivo objetivo. Falta confirmar con Claro, Movistar y WOM. |
 | <a id="d-14"></a>D-14 | Forma jurídica, marca y primeros mantenedores | 11.6 | Aplazado | Sin forma jurídica por ahora; una fundación y asesoría legal más adelante. Los mantenedores se eligen cuando haya código que mantener. La misma consulta legal debería cubrir la marca (por la cercanía con COSMIC, de System76) y los códecs (D-09). |
-| <a id="d-16"></a>D-16 | Modelo concreto de dispositivo objetivo | 11.7 | Aplazado | Hace falta confirmación y dinero para probar en hardware real. Orden tentativo: Motorola primero (más barato), Pixel después y Fairphone solo si se consigue a buen precio de importación. Antes de comprar: comprobar el re-bloqueo con clave propia en esa variante y esa región, y preferir un modelo Snapdragon (matriz en 11.7). |
-| <a id="d-25"></a>D-25 | Estrategia de prototipado de CinitD | 7.4 | Abierto | **Esto no cambia la arquitectura final** (CinitD propio, acordado). Pregunta: para el primer prototipo, A) escribir CinitD ya (su alcance son pocas funciones y nada se acopla a otro init) o B) usar un init mínimo existente y sustituirlo después. Mi voto y el de las revisiones externas: A. Búsqueda del 22 de octubre de 2026: no encontré proyectos llamados `cinit` (solo salió `dumb-init`, que es otro), pero fue una búsqueda corta; antes de publicar el nombre, repetirla a fondo, incluido el registro de paquetes de Rust. Falta la respuesta del autor. |
+| <a id="d-16"></a>D-16 | Modelo concreto de dispositivo objetivo | 11.7 | Aplazado | Hace falta confirmación y dinero para probar en hardware real. Orden tentativo: Motorola primero (más barato), Pixel después y Fairphone solo si se consigue a buen precio de importación. Antes de comprar: comprobar el re-bloqueo con clave propia en esa variante y esa región, y preferir un modelo Snapdragon (matriz en 11.7). Actualización del 9 de diciembre de 2026: la lista de modelos con `avb_custom_key` que trajo el autor no está verificada (11.7); criterios de orden: soporte en el kernel principal, rebloqueo comprobado y precio en Colombia. |
 | <a id="d-26"></a>D-26 | Cómo funciona el repositorio MTL | 8.1 | Abierto | Propuesta de partida: MTL es un índice del proyecto que enlaza repositorios que cada empresa aloja en su propio servidor y firma con su propia clave, inscrita tras verificar su identidad. El proyecto revisa los permisos del manifiesto (no el código), firma el índice y muestra las apps como «sin verificar»; las apps corren con el mismo sandbox. La etiqueta `<bancario>` solo se asigna tras revisar el manifiesto y verificar la identidad del emisor. **Quién responde:** la propuesta de la revisión externa, que adopto, es un acuerdo de responsabilidad y transparencia en el que la empresa asume la responsabilidad legal de su binario y el proyecto firma solo el índice, no el binario, de modo que no avala el contenido. Redactar ese acuerdo es trabajo para un abogado (no soy uno), así que depende de D-14. |
 | <a id="d-28"></a>D-28 | Alcance de Frontera FireWall | 10.9 | Abierto | Qué hace además de lo básico: filtrado por dominio opcional con un DNS propio, aviso al usuario en la primera conexión de cada app, VPN integrada. Mi voto: nada de eso al inicio, y no discutirlo hasta superar el primer hito de 10.9 (dos apps aisladas, una con red y otra sin ella). |
 | <a id="d-29"></a>D-29 | Pentesting externo y bug bounty | 7.6 | Abierto | Contratar un equipo, abrir un programa de recompensas o ambos; depende de la financiación. Mi voto: recompensa solo en reconocimiento público hasta tener dinero, y el pentest externo antes de la v1.0. |
 | <a id="d-30"></a>D-30 | Canal de contacto y página de estado para incidentes | 8.6 | Abierto | Dónde se avisa a los usuarios y por dónde se reportan incidentes: dirección de correo y clave PGP en `SECURITY.md`, y una página de estado alojada fuera de la infraestructura principal. |
 | <a id="d-31"></a>D-31 | Plataformas de documentación y comunidad | 11.9 | Abierto | Dónde se alojan las docs y el foro. Propuesta: Matrix para el chat (con Discord solo como puerta, D-36), un foro libre para lo que deba quedar buscable y listas de correo públicas para las decisiones técnicas. |
 | <a id="d-32"></a>D-32 | Formato del almacén de ajustes del sistema | 10.10 | Abierto | Opción A: archivos de texto tipo TOML (legibles, auditables y fáciles de copiar en la copia de seguridad). Opción B: dconf/GVariant, por compatibilidad con GNOME. Mi voto: A. |
-| <a id="d-33"></a>D-33 | «Sincronización de cuenta» del GMS propio | 10.11 | Abierto | 10.2 lo menciona y choca con «no hay cuenta central». Opción A: quitarlo. Opción B: sincronización opcional y autoalojada de ajustes y copias. Mi voto: B. |
-| <a id="d-34"></a>D-34 | Financiación y gateway push por defecto | 11.11 | Abierto | Quién paga el gateway y de dónde sale el dinero del proyecto. Propuesta en 11.11: varias vías, sin telemetría ni publicidad, e instancia por defecto con límites, más cuota para empresas de MTL. Depende en parte de D-14. |
 | <a id="d-35"></a>D-35 | Lista inicial de drivers integrados | 10.12 | Abierto | Qué periféricos se soportan al inicio, dado que los módulos se cierran tras el arranque. Se decide al podar el kernel (paso 6) y según el dispositivo elegido. |
-| <a id="d-36"></a>D-36 | Discord como puerta de entrada | 11.10 | Abierto | Opción A: no tener servidor de Discord. Opción B: tenerlo como puerta, con reglas (sin decisiones ni informes de seguridad, enlace a Matrix y al foro, moderadores) y, tal vez, un puente con Matrix. Mi voto: B, como pide el autor; el riesgo es que la comunidad se fragmente, y se contiene resumiendo en el foro. |
-| <a id="d-37"></a>D-37 | Correo del proyecto `@cmail.dev` | 11.10 | Abierto | Opción A: alias de reenvío. Opción B: buzones propios. Mi voto: A al inicio. Pendiente: confirmar que el dominio está disponible y registrarlo a nombre de la organización (11.6); definir quién puede tener dirección (¿también contribuidores ocasionales?) y decidir si las listas de correo de decisiones son públicas (mi propuesta). |
 | <a id="d-42"></a>D-42 | Herramientas USB: demonio de `cad` y reparto con `cosmic-flash` | 11.12 | Abierto | Reparto y limitaciones de `cad` acordados. Falta el nombre del demonio, la frontera exacta con `cosmic-flash`, el soporte de imágenes dispersas y si el cliente soporta Windows y macOS. |
 | <a id="d-45"></a>D-45 | Dónde viven `passwd` y `shadow` | 12 | Abierto | El sistema base es de solo lectura. Opciones: A) en la zona de datos, creados por el asistente; B) en una capa escribible superpuesta. Mi voto: A, con el arranque capaz de funcionar antes de que exista ningún usuario. |
 | <a id="d-43"></a>D-43 | Parámetros fijos y compilador del kernel | 3 | Abierto | (a) ¿Los parámetros fijos viven solo en el `defconfig` (`CONFIG_CMDLINE`) o también en código fuente? (b) ¿Variante con línea de comandos libre en Quasar y EventHorizon, o fija en todos los canales? (c) GCC o LLVM: kCFI, la pila de llamadas sombra y LTO dependen de Clang. Mi voto: (a) `defconfig`, (b) variante libre solo en los canales de pruebas, (c) LLVM si se quieren esas defensas. |
-| <a id="d-39"></a>D-39 | Tareas del PID 1 sin dueño | 7.4 | Abierto | Propuesta refinada en 7.4 (tabla de reparto entre `cinit-early`, CinitD, `kernel.root`, `cdevd` y `cpowerd`, con `cdevd` sin poder cargar módulos y el apagado en dos mitades). Falta la confirmación del autor. |
 | <a id="d-40"></a>D-40 | Documentar lo que ya existe en el árbol | 8.7 | Abierto | `libs/cosmic-core` (con `ipc`, `manifest` y `service`), `tools/cosmic-flash` y `tools/cosmic-repo` no constan en la especificación. Falta saber qué hace cada uno y cómo se relaciona con SPS, con el flasheo de dispositivos (11.4) y con el repositorio (8.1). |
 | <a id="d-47"></a>D-47 | Coherencia de las licencias | 11.6 | Abierto | (a) **`license` por crate:** el workspace declara `GPL-3.0-or-later` y los crates lo heredan, pero `Libs` y `Sdk` son LGPL-2.1, `Daemons` AGPL-3.0 y `Cosmic-Workspace` MIT: cada crate debe declarar la suya (`LGPL-2.1-or-later`, `AGPL-3.0-or-later`, `GPL-3.0-or-later`) en lugar de heredarla. (b) **`Patches` con LGPL-2.1:** un parche debería llevar la licencia del proyecto que parchea (Chromium usa BSD-3-Clause; Qt, hasta donde sé, LGPL-3.0 o GPL, no la 2.1; no lo verifiqué). (c) **SDK LGPL y Rust:** Rust enlaza de forma estática por defecto, y la LGPL exige poder reenlazar con otra versión de la biblioteca; una app Rust cerrada contra el SDK sería poco práctica. Opciones: SDK dinámico (interfaz C), una excepción de enlazado, o una licencia permisiva o MPL-2.0 para el SDK. Mi voto: corregir (a) y (b) ya y decidir (c) cuando exista el SDK. |
 | <a id="d-48"></a>D-48 | DCO sin CLA frente a las licencias permisivas | 11.6 | Abierto | Con DCO y sin CLA (acordado el 20 de octubre) nadie puede relicenciar el código de otros ni ofrecer doble licencia comercial con él. Opción A: mantenerlo (protege el copyleft; sin doble licencia). Opción B: CLA, que permite doble licencia pero concentra poder en el titular y desanima a contribuir. Mi voto: A para los repositorios del sistema base; reconsiderarlo solo para los permisivos, donde no hay nada que relicenciar. Mejor decidirlo antes de aceptar aportes externos. |
+| <a id="d-49"></a>D-49 | Toolkit de CreationDE y motor de render | 9.1, 9.2 | Abierto | Qt/QML (rutas de archivos muy restringidas en CosmicOS) frente a GPUI (binarios estáticos, Vulkan) con `glass-core` como motor de render y `material-expressive-GPUI`. El autor quiere probar GPUI; decidir tras un *spike* y antes de escribir CreationDE de verdad. Condiciona el SDK oficial (Qt6) de 9.1. |
+| <a id="d-50"></a>D-50 | Criptografía poscuántica | 8.2 | Abierto | Segunda firma ML-DSA (por ejemplo `index.json.mldsa.sig`) para el índice, los paquetes y los bundles OTA, sin romper el formato actual. Decidir algoritmo, tamaño de las firmas y cuándo exigirla. |
+| <a id="d-51"></a>D-51 | SQLite derivada para el cliente | 8.10 | Abierto | El autor quiere que el servidor convierta el catálogo a SQLite y que el cliente la reciba. Falta decidir si el motor la lee con `rusqlite` (C incluido: complica la compilación cruzada) o con un lector propio, y listar su hash en el índice firmado. Propuesta: cerrar primero `-S` y `-Syu` con `index.json` y añadir la SQLite después. |
+| <a id="d-52"></a>D-52 | Versiones fijas y compilaciones reproducibles | 8.4 | Abierto | Sin versiones fijas escritas a mano (`--update-sysroot` regenera el bloqueo) frente a dependencias congeladas para la reproducibilidad. Propuesta: regenerar en `eventhorizon` y congelar al promover a un canal más estable. |
 
 ### 14.2 Cerradas
 
@@ -1133,6 +1229,12 @@ Las decisiones pendientes viven aquí, no en el texto: la 14.1 es lo que sigue v
 | — | Estrategia de adopción | Borrador acordado en 11.8 | 11.8 |
 | — | Familias de dispositivos | Pixel, Motorola y teléfonos centrados en el usuario, como Fairphone | 11.7 |
 | — | Nombre del init | CinitD | 7.4 |
+| <a id="d-25"></a>D-25 | Estrategia de prototipado de CinitD | Opción A: CinitD se escribió desde el primer prototipo (9 de diciembre de 2026) | 7.4 |
+| <a id="d-33"></a>D-33 | «Sincronización de cuenta» del GMS propio | Opción B: sincronización opcional y autoalojada de ajustes y copias; nunca una cuenta central | 10.11 |
+| <a id="d-34"></a>D-34 | Financiación y gateway push por defecto | Varias vías sin telemetría ni publicidad; instancia por defecto con límites y cuota para empresas de MTL. Sigue ligado a D-14 | 11.11 |
+| <a id="d-36"></a>D-36 | Discord como puerta de entrada | Opción B: Discord solo como puerta, con reglas (sin decisiones ni informes de seguridad, enlace a Matrix y al foro, moderadores) | 11.10 |
+| <a id="d-37"></a>D-37 | Correo del proyecto `@cmail.dev` | Opción A al inicio: alias de reenvío, nunca obligatorio, a nombre de la organización | 11.10 |
+| <a id="d-39"></a>D-39 | Tareas del PID 1 sin dueño | Reparto de 7.4 aceptado (`cinit-early`, CinitD, `kernel.root`, `cdevd` sin módulos, `cpowerd`; apagado en dos mitades) | 7.4 |
 
 ---
 
@@ -1199,7 +1301,7 @@ Este modelo define de qué se protege CosmicOS y de qué no. Se revisa en cada v
 
 ### 16.6 Frontera con el hardware del fabricante
 
-- **[Propuesto]** **Regla:** ningún blob de fabricante se carga en el espacio de direcciones de una app. Vive en el kernel (como firmware) o en un demonio con dominio propio, y la app solo ve una API nativa. Generaliza lo dicho en 9.3 y en 16.4.
+- **[Acordado]** **Regla:** ningún blob de fabricante se carga en el espacio de direcciones de una app. Vive en el kernel (como firmware) o en un demonio con dominio propio, y la app solo ve una API nativa. Generaliza lo dicho en 9.3 y en 16.4.
 
 | Subsistema | Dónde vive el blob en Android (hasta donde sé) | En CosmicOS | ¿Entra en la app? |
 |---|---|---|---|
@@ -1210,12 +1312,12 @@ Este modelo define de qué se protege CosmicOS y de qué no. Se revisa en cada v
 | Sensores | HAL del fabricante | IIO y un demonio (10.6) | No |
 | Wi-Fi y Bluetooth | Firmware y driver | Kernel y BlueZ (10.7) | No |
 
-- **[Propuesto]** **La GPU es el caso delicado.** Wayland aísla el acceso al dispositivo, pero para renderizar con aceleración la app enlaza el driver de usuario de la GPU y emite comandos desde su propio proceso. Si ese driver fuera un blob cerrado, entraría en cada app. Por eso la regla de GPU abierta (9.3) no es una preferencia: la arquitectura depende de ella. El firmware de la GPU sigue siendo un blob, pero vive en el kernel y consta en la lista de blobs (16.4).
-- **[Propuesto]** **La regla traslada el blob, no lo borra.** Cumplir «ningún blob en la app» no implica «ningún blob en el sistema»: el firmware que queda (GPU, Wi-Fi, módem…) vive en el kernel o en su propio procesador y cuenta para el TCB (principio 2), aunque no se pueda auditar ni reescribir. Por eso el TCB real es mayor que el código propio, y la lista de blobs de cada dispositivo (16.4) forma parte de la seguridad.
-- **[Propuesto]** **Qué se mata y qué se hereda.** Se descarta Android como plataforma de apps (ART, APK, GMS, framework Java). De Android se toman ideas (cómo usa SELinux y el sandbox por UID), no su código ni su kernel: SELinux es del kernel Linux y no de Android, y CosmicOS usa Linux upstream con su propio endurecimiento. Lo que sigue siendo del fabricante queda contenido: firmware y módem.
-- **[Propuesto]** **Contrato de interfaz.** Cada subsistema de la tabla expone al sistema y a las apps una API nativa estable (D-Bus o socket, versionada con la ABI de 7.1), independiente de lo que haya detrás; se diseña antes de tocar hardware. Falta documentar cada API (1.1).
-- **[Propuesto]** **Coste.** Lo que aporte el fabricante (módem, cámara, DSP) sigue gastando memoria y CPU aunque las apps sean nativas. La ganancia de eficiencia es de las apps, no necesariamente del sistema entero; se mide en el primer dispositivo (9.4) antes de prometer mejoras en teléfonos de gama baja. Las cifras de memoria que circulan no están verificadas.
-- **[Propuesto]** **Mercado.** El filtro reduce los dispositivos candidatos (11.7); es el precio de la arquitectura.
+- **[Acordado]** **La GPU es el caso delicado.** Wayland aísla el acceso al dispositivo, pero para renderizar con aceleración la app enlaza el driver de usuario de la GPU y emite comandos desde su propio proceso. Si ese driver fuera un blob cerrado, entraría en cada app. Por eso la regla de GPU abierta (9.3) no es una preferencia: la arquitectura depende de ella. El firmware de la GPU sigue siendo un blob, pero vive en el kernel y consta en la lista de blobs (16.4).
+- **[Acordado]** **La regla traslada el blob, no lo borra.** Cumplir «ningún blob en la app» no implica «ningún blob en el sistema»: el firmware que queda (GPU, Wi-Fi, módem…) vive en el kernel o en su propio procesador y cuenta para el TCB (principio 2), aunque no se pueda auditar ni reescribir. Por eso el TCB real es mayor que el código propio, y la lista de blobs de cada dispositivo (16.4) forma parte de la seguridad.
+- **[Acordado]** **Qué se mata y qué se hereda.** Se descarta Android como plataforma de apps (ART, APK, GMS, framework Java). De Android se toman ideas (cómo usa SELinux y el sandbox por UID), no su código ni su kernel: SELinux es del kernel Linux y no de Android, y CosmicOS usa Linux upstream con su propio endurecimiento. Lo que sigue siendo del fabricante queda contenido: firmware y módem.
+- **[Acordado]** **Contrato de interfaz.** Cada subsistema de la tabla expone al sistema y a las apps una API nativa estable (D-Bus o socket, versionada con la ABI de 7.1), independiente de lo que haya detrás; se diseña antes de tocar hardware. Falta documentar cada API (1.1).
+- **[Acordado]** **Coste.** Lo que aporte el fabricante (módem, cámara, DSP) sigue gastando memoria y CPU aunque las apps sean nativas. La ganancia de eficiencia es de las apps, no necesariamente del sistema entero; se mide en el primer dispositivo (9.4) antes de prometer mejoras en teléfonos de gama baja. Las cifras de memoria que circulan no están verificadas.
+- **[Acordado]** **Mercado.** El filtro reduce los dispositivos candidatos (11.7); es el precio de la arquitectura.
 - **[Acordado]** **Sin «servidor de hardware» tipo Halium por ahora** ([D-38](#d-38), 25 de octubre de 2026): se mantiene el criterio 6 de 11.7 (drivers upstream) y los dispositivos que lo necesiten no se soportan. **Condiciones para reactivarlo** (las tres a la vez, para que no vuelva por inercia):
   1. Ya hay un primer dispositivo objetivo con drivers upstream (9.3) y un subsistema crítico, típicamente el módem o la cámara, no tiene un camino upstream utilizable.
   2. El blob puede envolverse como servicio de hardware aislado que expone una API nativa (D-Bus, V4L2 o PipeWire) al resto del sistema, sin tocar procesos de apps y sin heredar framework Java, ART ni APK. Si el servicio expusiera interfaces HAL de Android (AIDL o HIDL) a las apps, rompería esta sección.
@@ -1471,6 +1573,7 @@ Los nombres se cambiaron el 19 de octubre de 2026. Los canales sirven tanto para
 | v0.2.8 | 7 nov 2026 | Organización `OpenCosmicProject` y un repositorio por carpeta (8.7); kernel como fork con `arch/` purgado, ramas, script reproducible y poda de drivers solo por Kconfig (3); musl estático para `cinit-early` y CinitD (7.1); `default-members` y `cosmic-build` en el primer hito (7.7); sistema de construcción Bash y Ninja, D-41 (8.8); herramientas USB `cosmic-fastboot`, `cad` y `cosmic-usb`, D-42 (11.12); `Docs/` como guías prácticas que enlazan a la spec; estado de implementación actualizado (13.1); nuevo D-43 (parámetros y compilador del kernel) |
 | v0.2.9 | 7 nov 2026 | Instalación y primer arranque, D-44 cerrado con la opción A (5.6); `temp-usr` en RAM sin shell ni contraseña y con dominio SELinux propio; home con el nombre de usuario elegido, reglas del nombre y `$HOME` virtual en el sandbox (12); nuevo D-45 (dónde viven `passwd` y `shadow`); `cosmic-build` compila toda la base, con la lista de correcciones, la compilación cruzada primero (8.8); imágenes dispersas en `cosmic-fastboot` (D-42) |
 | v0.3.0 | 9 nov 2026 | Código publicado: organización `Open-Cosmic-Project`, un repositorio por carpeta con tabla de repositorios, grupos y `eventhorizon` por defecto (8.5, 8.7, 20.3); `Cosmic-Workspace` y `Cosmic-Manifest`, workspace de Cargo por patrón `[!.]*` y `desktop-dev` como grupo de trabajo; el kernel pasa a vivir dentro del repositorio `Kernel` con licencia doble, `UPSTREAM`, purga de `fs/hostfs` y verificación pendiente (3); `cosmic-build` con frontend en Go y lista de correcciones ampliada (8.8); nueva sección 8.9 (perfil, plantillas y CI); licencias revisadas con permisivas donde no protegen nada (11.6, D-46); estado de `cosmic-fastboot` (11.12); estado de implementación actualizado (13.1); nuevos D-47 (coherencia de licencias) y D-48 (DCO sin CLA) |
+| v0.3.1 | 9 dic 2026 | Todas las propuestas pasan a [Acordado] por decisión del autor (cierre en bloque del 9 de diciembre); D-25, D-33, D-34, D-36, D-37 y D-39 se cierran porque sus propuestas se aceptan. Nuevo: arquitectura de SPS con CLI y motor juntos, en la imagen base, y `sps.sps` para equipos de desarrollo (6.4); catálogo PostgreSQL, índice firmado, dos firmas y mirror Alpine con lo ya probado y lo pendiente frente a TUF (8.10, 8.1, 8.2); estado de `cosmic-build`, compilación cruzada y sysroot (8.8); versiones fijas frente a reproducibilidad (8.4, D-52); imagen de desarrollo en QEMU, línea de comandos real del kernel, red y hora por EFI (3, 5.2); `sudo`, `cauthd`, `cprivd` y brokers por función (10.13, 7.5); GTK4 retirado, GPUI y motor de render (9.1, 9.2, D-49); NearLink (10.12); nota sin verificar de dispositivos con rebloqueo (11.7, D-16); competencia, sitio web e hitos alcanzados (11.8, 11.10, 13); estado de implementación al día (13.1); nuevos D-49 a D-52 |
 
 ---
 
@@ -1483,6 +1586,7 @@ Orden alfabético. Cada término está enlazado desde su primera aparición en e
 - <a id="g-ab"></a>**A/B (particiones)** — Dos copias del sistema (A y B): se actualiza la inactiva y, si el arranque falla, el dispositivo vuelve a la anterior.
 - <a id="g-abi"></a>**ABI** — Interfaz binaria de aplicaciones: el contrato, a nivel de binario, entre una app y las librerías del sistema. Si cambia, las apps compiladas contra la versión anterior pueden dejar de funcionar.
 - <a id="g-afs"></a>**AFS (Atomic File System)** — Sistema de ficheros propio, previsto como meta de largo plazo.
+- <a id="g-catalogo"></a>**Catálogo (PostgreSQL)** — Base de datos maestra y privada del repositorio, en la mirror: de ella sale el índice firmado que sí se publica.
 - <a id="g-agpl"></a>**GPL / LGPL / AGPL** — Licencias copyleft: quien distribuye una versión modificada debe publicar su código con la misma licencia. La LGPL permite enlazar la biblioteca desde programas con otra licencia (de forma que el usuario pueda sustituirla); la AGPL extiende la obligación a quien ofrece el software como servicio por red.
 - <a id="g-apk"></a>**APK** — Formato de paquete de aplicaciones de Android; CosmicOS no lo usa.
 - <a id="g-art"></a>**ART / JVM** — Máquinas virtuales que ejecutan las apps de Android (Android Runtime y Java Virtual Machine); CosmicOS usa binarios nativos.
@@ -1520,6 +1624,7 @@ Orden alfabético. Cada término está enlazado desde su primera aparición en e
 - <a id="g-glibc"></a>**glibc** — Biblioteca C estándar de GNU, la de Arch y de la mayoría de distribuciones Linux; versiona sus símbolos para que lo compilado contra una versión antigua siga funcionando en una más nueva.
 - <a id="g-gms"></a>**GMS** — Google Mobile Services: los servicios de Google en Android (push, mapas, inicio de sesión, verificación de apps).
 - <a id="g-gpt"></a>**GPT** — Formato moderno de tabla de particiones de disco.
+- <a id="g-gpui"></a>**GPUI** — Toolkit de interfaz en Rust con render por GPU; candidato para CreationDE (D-49).
 - <a id="g-hardening"></a>**Hardening (kCFI, PAC, BTI, MTE)** — Defensas que dificultan explotar bugs: kCFI y shadow call stack protegen el flujo de ejecución; PAC y BTI (ARM64) firman punteros y destinos de salto; MTE etiqueta la memoria para detectar errores.
 - <a id="g-iio"></a>**IIO** — Subsistema del kernel para sensores (acelerómetro, luz, giroscopio).
 - <a id="g-init"></a>**init (PID 1)** — Primer proceso de usuario que arranca el kernel; en CosmicOS es **CinitD** (Cosmic Init Driver), un init propio y mínimo en Rust, que arranca `kernel.root` y lo vigila.
@@ -1544,11 +1649,13 @@ Orden alfabético. Cada término está enlazado desde su primera aparición en e
 - <a id="g-pipewire"></a>**PipeWire** — Servidor multimedia de Linux (audio, vídeo y cámaras) que además concede o niega a las apps el acceso a esos dispositivos.
 - <a id="g-plymouth"></a>**Plymouth** — Programa estándar de Linux para mostrar una pantalla de arranque animada desde el initrd, con entrada de contraseña; usa DRM/KMS.
 - <a id="g-postmarketos"></a>**postmarketOS** — Distribución Linux para teléfonos que busca usar un kernel lo más cercano posible al upstream; ya tiene trabajo de soporte de hardware.
+- <a id="g-pqc"></a>**PQC** — Criptografía poscuántica: algoritmos (como ML-DSA) que resisten a ordenadores cuánticos (D-50).
 - <a id="g-pwa"></a>**PWA** — Aplicación web progresiva: un sitio web que se instala y se comporta como una app.
-- <a id="g-qt"></a>**Qt6 / GTK4 / libadwaita** — Toolkits para construir interfaces: Qt6 es el SDK oficial; GTK4 con libadwaita, el secundario.
+- <a id="g-qt"></a>**Qt6 / GTK4 / libadwaita** — Toolkits para construir interfaces: Qt6 es el SDK oficial; GTK4 con libadwaita se retiró del sistema el 26 de noviembre de 2026.
 - <a id="g-auditoria"></a>**Registro de auditoría** — Registro de eventos de seguridad (denegaciones de SELinux, cuarentenas, cambios de política) fuera del alcance del usuario y de las apps, de solo anexar y con hash encadenado.
 - <a id="g-repo"></a>**repo** — Herramienta de Google que gestiona muchos repositorios git a la vez mediante un manifiesto XML que fija la revisión de cada uno; la usan AOSP y OpenHarmony.
 - <a id="g-rollback"></a>**Rollback** — Volver a una versión anterior cuando una actualización falla.
+- <a id="g-rtc"></a>**RTC** — Reloj de tiempo real: el hardware que conserva la hora sin corriente. En QEMU con EDK2 se lee por EFI.
 - <a id="g-sandbox"></a>**Sandbox** — Entorno aislado en el que un proceso corre con acceso mínimo al resto del sistema.
 - <a id="g-seccomp"></a>**seccomp** — Filtro del kernel que limita qué llamadas al sistema puede usar un proceso.
 - <a id="g-selinux"></a>**SELinux** — Control de acceso obligatorio: una política que el kernel aplica incluso al usuario root.
@@ -1560,6 +1667,7 @@ Orden alfabético. Cada término está enlazado desde su primera aparición en e
 - <a id="g-smithay"></a>**Smithay** — Biblioteca en Rust para construir compositores Wayland.
 - <a id="g-sps"></a>**SPS** — Secure-Package-System: el gestor de paquetes de CosmicOS.
 - <a id="g-sps-pkg"></a>**.sps (paquete)** — Formato de paquete de CosmicOS: binario nativo más `Manifest.json`.
+- <a id="g-sps-engine"></a>**`sps-engine`** — Motor de SPS en Rust: verifica firmas y hashes, instala y consulta; la CLI en Go lo llama y nunca lo sustituye.
 - <a id="g-tcb"></a>**TCB** — Trusted Computing Base: el conjunto de componentes en los que hay que confiar; cuanto más pequeña, menos superficie de ataque.
 - <a id="g-tmpfs"></a>**tmpfs** — Sistema de ficheros en RAM; se borra al reiniciar.
 - <a id="g-toctou"></a>**TOCTOU** — Time-of-check to time-of-use: ataque que aprovecha que algo cambia entre que se verifica y que se usa.
@@ -1574,6 +1682,7 @@ Orden alfabético. Cada término está enlazado desde su primera aparición en e
 - <a id="g-wayland"></a>**Wayland** — Protocolo moderno de pantalla; más seguro que X11 porque las apps no ven la entrada ni la pantalla de otras.
 - <a id="g-webpush"></a>**Web Push** — Estándar (RFC 8030, 8291 y 8292/VAPID) para enviar notificaciones push cifradas.
 - <a id="g-yubikey"></a>**YubiKey** — Llave de hardware (FIDO2) que guarda la clave privada y firma sin exponerla.
+- <a id="g-indice-firmado"></a>**Índice firmado** — `index.json` con los paquetes de un canal, repositorio y arquitectura, su caducidad y las claves revocadas, firmado con la clave del repositorio.
 
 ---
 
